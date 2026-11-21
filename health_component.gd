@@ -13,6 +13,8 @@ func setup(max_hp: int):
 	health_changed.emit(current_health, max_health)
 
 func take_damage(amount: int):
+	if current_health <= 0:
+		return # already dead, don't emit `died` again
 	current_health -= amount
 	print("Otrzymano obrażenia: ", amount, " Pozostało HP: ", current_health)
 	health_changed.emit(current_health, max_health)

@@ -75,7 +75,7 @@ func get_total_resistance_penetration() -> int:
 func get_total_physical_crit_multiplier() -> float:
 	var base = base_data.physical_crit_multiplier
 	var scaling = max(get_total_strength()*0.01, get_total_agility()*0.005)
-	var item_bonus = sum_item_bonus("physcial_crit_multiplier")
+	var item_bonus = sum_item_bonus("physical_crit_multiplier")
 	var result = base + scaling + item_bonus
 	return result
 func get_total_magic_crit_multiplier() -> float:

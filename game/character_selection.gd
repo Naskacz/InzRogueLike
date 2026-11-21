@@ -13,4 +13,4 @@ func _on_hunter_button_pressed():
 	
 func _start_game(stats: CharacterStats):
 	GameManager.selected_stats = stats
-	get_tree().change_scene_to_file("res://Main.tscn")
+	get_tree().change_scene_to_file("res://scenes/Main.tscn")

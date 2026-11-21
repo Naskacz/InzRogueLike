@@ -22,7 +22,7 @@ static func _calculate_physical(attacker: StatsManager, defender: StatsManager) 
 	var armor_penetration = attacker.get_total_armor_penetration()
 	
 	var effective_armor = max(0, defender_armor - armor_penetration)
-	var final_dmg = dmg - effective_armor
+	var final_dmg = max(1, dmg - effective_armor)
 	
 	return {
 		"amount":int(final_dmg),
@@ -38,7 +38,7 @@ static func _calculate_magic(attacker: StatsManager, defender: StatsManager) -> 
 	var resistance_penetration = attacker.get_total_resistance_penetration()
 	
 	var effective_resistance = max(0, defender_resistance - resistance_penetration)
-	var final_dmg = dmg - effective_resistance
+	var final_dmg = max(1, dmg - effective_resistance)
 	
 	return {
 		"amount":int(final_dmg),

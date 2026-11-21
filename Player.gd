@@ -42,6 +42,9 @@ func _input(event):
 		attack()
 
 func attack():
+	if stats_manager.base_data == null or stats_manager.base_data.attack_scene == null:
+		push_warning("Player has no stats/attack_scene assigned; attack skipped.")
+		return
 	var scene = stats_manager.base_data.attack_scene
 	var attack_instance = scene.instantiate()
 	

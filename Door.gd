@@ -13,15 +13,7 @@ func _on_body_entered(body: Node2D) -> void:
 			
 			# Pobieramy rodzica drzwi (czyli konkretny pokój, w którym stoi gracz)
 			var current_room = get_parent()
-			
-			# Obliczamy absolutny środek DOCELOWEGO pokoju 
-			# (Pozycja obecnego pokoju + przesunięcie o jeden pokój w danym kierunku + środek pokoju)
-			var target_room_center = current_room.global_position + (Vector2(direction) * room_size) + (room_size / 2)
-			
+			var current_room_center = current_room.global_position + (room_size / 2)
 			# Płynny ruch kamery
 			var tween = create_tween()
-			tween.tween_property(camera, "global_position", target_room_center, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-			
-			# Automatycznie "wpychamy" gracza w głąb nowego pokoju, 
-			# żeby nie stał bezpośrednio na czujniku drzwi powrotnych
-			body.global_position += Vector2(direction) * 120.0
+			tween.tween_property(camera, "global_position", current_room_center, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
