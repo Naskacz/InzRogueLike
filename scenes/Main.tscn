@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://375g6jud40da"]
+
+[ext_resource type="Script" uid="uid://h4ru1snm5aup" path="res://Main.gd" id="1_r0du0"]
+[ext_resource type="PackedScene" uid="uid://diygwv781k3tm" path="res://scenes/player/player.tscn" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://dyhs6uhqwa3on" path="res://scenes/rooms/starting_room.tscn" id="2_cm0pq"]
+[ext_resource type="PackedScene" uid="uid://dbenjs1wvyhey" path="res://scenes/rooms/boss_room_left.tscn" id="3_lhr70"]
+[ext_resource type="PackedScene" uid="uid://cchmuq32hafb0" path="res://scenes/rooms/boss_room.tscn" id="3_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://dal6nco3mk14l" path="res://scenes/rooms/dead_end.tscn" id="4_c01mt"]
+[ext_resource type="PackedScene" uid="uid://cm0qfsfifibdc" path="res://scenes/rooms/corridor_corner.tscn" id="4_lhr70"]
+[ext_resource type="PackedScene" uid="uid://dt6ppr047dc7n" path="res://scenes/rooms/corridor_vertical.tscn" id="4_vcsgt"]
+[ext_resource type="PackedScene" uid="uid://bqrcr2skve0hb" path="res://scenes/rooms/corridor_horizontal.tscn" id="5_wp0k4"]
+[ext_resource type="PackedScene" uid="uid://c04w1jxf8htgv" path="res://scenes/rooms/boss_room_right.tscn" id="5_yxlcp"]
+[ext_resource type="PackedScene" uid="uid://bgn6j4880cfr0" path="res://scenes/rooms/corridor_t.tscn" id="6_bjd11"]
+[ext_resource type="PackedScene" uid="uid://cjcht24b5rtf4" path="res://scenes/rooms/boss_room_up.tscn" id="6_ebg2g"]
+[ext_resource type="PackedScene" uid="uid://lhx1qwxig1ms" path="res://scenes/rooms/cross_room.tscn" id="8_qmy6f"]
+[ext_resource type="PackedScene" uid="uid://dj2comtaowy4b" path="res://scenes/rooms/corridor_corner_mirror.tscn" id="10_qmy6f"]
+[ext_resource type="PackedScene" uid="uid://cjn0dkvigi1hk" path="res://scenes/rooms/corridor_corner_mirror_vflip.tscn" id="11_mwfav"]
+[ext_resource type="PackedScene" uid="uid://deyymbaq7kqod" path="res://scenes/rooms/corridor_corner_vflip.tscn" id="12_3p2gp"]
+[ext_resource type="PackedScene" uid="uid://pyonpyk720on" path="res://scenes/rooms/corridor_t_mirror.tscn" id="13_cvmbd"]
+[ext_resource type="PackedScene" uid="uid://c744kb1ul8w7u" path="res://scenes/rooms/corridor_t_vertical_mirror.tscn" id="14_ft6cd"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/corridor_t_vertical.tscn" id="15_bb450"]
+[ext_resource type="PackedScene" uid="uid://dt31lnvc1khay" path="res://scenes/rooms/dead_end_mirror.tscn" id="16_bb450"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/dead_end_vertical.tscn" id="17_nfivy"]
+[ext_resource type="PackedScene" uid="uid://ky46p8lc2la2" path="res://scenes/rooms/dead_end_vertical_vflip.tscn" id="18_nfivy"]
+
+[sub_resource type="TileSet" id="TileSet_c2nmx"]
+
+[node name="Main" type="Node2D" unique_id=1938521491]
+script = ExtResource("1_r0du0")
+starting_room_scene = ExtResource("2_cm0pq")
+boss_room_scenes = Array[PackedScene]([ExtResource("3_vcsgt"), ExtResource("3_lhr70"), ExtResource("5_yxlcp"), ExtResource("6_ebg2g")])
+room_scenes = Array[PackedScene]([ExtResource("4_lhr70"), ExtResource("5_wp0k4"), ExtResource("6_bjd11"), ExtResource("4_vcsgt"), ExtResource("8_qmy6f"), ExtResource("4_c01mt"), ExtResource("10_qmy6f"), ExtResource("11_mwfav"), ExtResource("12_3p2gp"), ExtResource("13_cvmbd"), ExtResource("14_ft6cd"), ExtResource("15_bb450"), ExtResource("14_ft6cd"), ExtResource("16_bb450"), ExtResource("17_nfivy"), ExtResource("18_nfivy")])
+player_scene = ExtResource("1_uu6xs")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1303524626]
+tile_set = SubResource("TileSet_c2nmx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=373759841]

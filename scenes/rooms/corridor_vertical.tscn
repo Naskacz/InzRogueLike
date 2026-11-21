@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dt6ppr047dc7n"]
+
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yrlkc"]
+size = Vector2(100, 1)
+
+[sub_resource type="RectangleShape2D" id="RoomShape"]
+size = Vector2(100, 360)
+
+[node name="CorridorVertical" type="Node2D" unique_id=952586392]
+
+[node name="Background" type="Polygon2D" parent="." unique_id=2003952482]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=717409467]
+color = Color(0.2055, 0.1295, 0.0622, 1)
+polygon = PackedVector2Array(270, 0, 370, 0, 370, 360, 270, 360)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2049619993]
+
+[node name="WallLeft" type="CollisionPolygon2D" parent="Walls" unique_id=662387467]
+polygon = PackedVector2Array(0, 0, 270, 0, 270, 360, 0, 360)
+
+[node name="WallRight" type="CollisionPolygon2D" parent="Walls" unique_id=549547081]
+polygon = PackedVector2Array(370, 0, 640, 0, 640, 360, 370, 360)
+
+[node name="DoorUp" type="Area2D" parent="." unique_id=892415782]
+position = Vector2(320, 1)
+script = ExtResource("1_door")
+direction = Vector2i(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorUp" unique_id=226324122]
+z_index = 1
+shape = SubResource("RectangleShape2D_yrlkc")
+
+[node name="DoorDown" type="Area2D" parent="." unique_id=244357245]
+position = Vector2(320, 359)
+script = ExtResource("1_door")
+direction = Vector2i(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDown" unique_id=1046475655]
+z_index = 1
+shape = SubResource("RectangleShape2D_yrlkc")
+
+[node name="RoomArea" type="Area2D" parent="." unique_id=1569449032]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1023464742]
+position = Vector2(320, 180)
+shape = SubResource("RoomShape")

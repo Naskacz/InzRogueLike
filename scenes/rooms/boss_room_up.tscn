@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://cjcht24b5rtf4"]
+
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_s8kau"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rmaf1"]
+size = Vector2(100, 1)
+
+[sub_resource type="RectangleShape2D" id="RoomShape"]
+size = Vector2(500, 340)
+
+[node name="BossRoom" type="Node2D" unique_id=596641444]
+
+[node name="Background" type="Polygon2D" parent="." unique_id=1830915291]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=484292066]
+position = Vector2(640, 360)
+rotation = 3.1415927
+color = Color(0.26, 0.09, 0.09, 1)
+polygon = PackedVector2Array(160, 20, 480, 20, 570, 110, 570, 230, 480, 320, 370, 320, 370, 360, 270, 360, 270, 320, 160, 320, 70, 230, 70, 110)
+
+[node name="Pillar1" type="Polygon2D" parent="." unique_id=1202117292]
+color = Color(0.12, 0.09, 0.07, 1)
+polygon = PackedVector2Array(180, 80, 220, 80, 220, 120, 180, 120)
+
+[node name="Pillar2" type="Polygon2D" parent="." unique_id=2138766669]
+color = Color(0.12, 0.09, 0.07, 1)
+polygon = PackedVector2Array(420, 80, 460, 80, 460, 120, 420, 120)
+
+[node name="Pillar3" type="Polygon2D" parent="." unique_id=1548517461]
+color = Color(0.12, 0.09, 0.07, 1)
+polygon = PackedVector2Array(180, 240, 220, 240, 220, 280, 180, 280)
+
+[node name="Pillar4" type="Polygon2D" parent="." unique_id=1172516705]
+color = Color(0.12, 0.09, 0.07, 1)
+polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=2128689680]
+
+[node name="WallTop" type="CollisionPolygon2D" parent="Walls" unique_id=1674965699]
+position = Vector2(-68, -1)
+polygon = PackedVector2Array(68, 341, 708, 341, 708, 361, 324.25616, 361, 68, 361)
+
+[node name="WallLeft" type="CollisionPolygon2D" parent="Walls" unique_id=192650212]
+position = Vector2(0, 20)
+polygon = PackedVector2Array(0, 20, 160, 20, 70, 110, 70, 230, 160, 320, 0, 320)
+
+[node name="WallRight" type="CollisionPolygon2D" parent="Walls" unique_id=37128504]
+position = Vector2(0, 20)
+polygon = PackedVector2Array(640, 20, 480, 20, 570, 110, 570, 230, 480, 320, 640, 320)
+
+[node name="WallBottomLeft" type="CollisionPolygon2D" parent="Walls" unique_id=1756796857]
+position = Vector2(-2, 0)
+polygon = PackedVector2Array(2, 0, 272, 0, 272, 40, 2, 40)
+
+[node name="WallBottomRight" type="CollisionPolygon2D" parent="Walls" unique_id=1371560369]
+position = Vector2(15, 53)
+polygon = PackedVector2Array(355, -53, 625, -53, 625, -13, 355, -13)
+
+[node name="PillarCollision1" type="CollisionPolygon2D" parent="Walls" unique_id=1519334304]
+polygon = PackedVector2Array(180, 80, 220, 80, 220, 120, 180, 120)
+
+[node name="PillarCollision2" type="CollisionPolygon2D" parent="Walls" unique_id=1525032069]
+polygon = PackedVector2Array(420, 80, 460, 80, 460, 120, 420, 120)
+
+[node name="PillarCollision3" type="CollisionPolygon2D" parent="Walls" unique_id=1086853785]
+polygon = PackedVector2Array(180, 240, 220, 240, 220, 280, 180, 280)
+
+[node name="PillarCollision4" type="CollisionPolygon2D" parent="Walls" unique_id=1110127925]
+polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
+
+[node name="BossSpawn" type="Marker2D" parent="." unique_id=284482943]
+position = Vector2(320, 150)
+
+[node name="DoorUp" type="Area2D" parent="." unique_id=1094646026]
+position = Vector2(320, 1)
+script = ExtResource("1_s8kau")
+direction = Vector2i(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorUp" unique_id=82637418]
+z_index = 1
+shape = SubResource("RectangleShape2D_rmaf1")
+
+[node name="RoomArea" type="Area2D" parent="." unique_id=292170204]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1178846900]
+position = Vector2(320, 170)
+shape = SubResource("RoomShape")

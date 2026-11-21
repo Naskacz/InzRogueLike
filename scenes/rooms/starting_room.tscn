@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://dyhs6uhqwa3on"]
+
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="2_3unco"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_e47ft"]
+size = Vector2(100, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c2nmx"]
+size = Vector2(1, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gw2vq"]
+size = Vector2(560, 280)
+
+[node name="Starting_Room" type="Node2D" unique_id=783136944]
+
+[node name="Background" type="Polygon2D" parent="." unique_id=1389421904]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=945124658]
+color = Color(0.26, 0.09, 0.09, 1)
+polygon = PackedVector2Array(40, 40, 600, 40, 600, 320, 40, 320)
+
+[node name="DoorUp" type="Area2D" parent="." unique_id=1793526551]
+z_index = 1
+position = Vector2(320, 41)
+script = ExtResource("2_3unco")
+direction = Vector2i(0, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorUp" unique_id=1490459459]
+z_index = 1
+shape = SubResource("RectangleShape2D_e47ft")
+
+[node name="DoorRight" type="Area2D" parent="." unique_id=899347152]
+z_index = 1
+position = Vector2(599, 180)
+script = ExtResource("2_3unco")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorRight" unique_id=2006543558]
+z_index = 1
+shape = SubResource("RectangleShape2D_c2nmx")
+
+[node name="DoorDown" type="Area2D" parent="." unique_id=2145203487]
+z_index = 1
+position = Vector2(320, 319)
+script = ExtResource("2_3unco")
+direction = Vector2i(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDown" unique_id=1798542232]
+z_index = 1
+shape = SubResource("RectangleShape2D_e47ft")
+
+[node name="DoorLeft" type="Area2D" parent="." unique_id=364133093]
+z_index = 1
+position = Vector2(41, 180)
+script = ExtResource("2_3unco")
+direction = Vector2i(-1, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorLeft" unique_id=125323891]
+z_index = 1
+shape = SubResource("RectangleShape2D_c2nmx")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1482945050]
+visible = false
+custom_minimum_size = Vector2(640, 360)
+custom_maximum_size = Vector2(640, 360)
+color = Color(0.20553407, 0.12945381, 0.062205493, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="RoomArea" type="Area2D" parent="." unique_id=1668544505]
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=652076073]
+position = Vector2(320, 180)
+shape = SubResource("RectangleShape2D_gw2vq")
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=262779260]
+
+[node name="WallLeftTop" type="CollisionPolygon2D" parent="Walls" unique_id=343247944]
+polygon = PackedVector2Array(0, 0, 270, 0, 270, 40, 40, 40, 40, 130, 0, 130)
+
+[node name="WallLeftBottom" type="CollisionPolygon2D" parent="Walls" unique_id=724768395]
+polygon = PackedVector2Array(270, 360, 0, 360, 0, 230, 40, 230, 40, 320, 270, 320)
+
+[node name="WallRightTop" type="CollisionPolygon2D" parent="Walls" unique_id=1054286080]
+polygon = PackedVector2Array(370, 0, 640, 0, 640, 130, 600, 130, 600, 40, 370, 40)
+
+[node name="WallRightBottom" type="CollisionPolygon2D" parent="Walls" unique_id=1603015328]
+polygon = PackedVector2Array(370, 360, 640, 360, 640, 230, 600, 230, 600, 320, 370, 320)

@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://deyymbaq7kqod"]
+
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_h0aml"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8djvs"]
+size = Vector2(100, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xkxey"]
+size = Vector2(1, 100)
+
+[sub_resource type="RectangleShape2D" id="RoomShape"]
+size = Vector2(370, 230)
+
+[node name="CorridorCorner" type="Node2D" unique_id=1542128369]
+
+[node name="Background" type="Polygon2D" parent="." unique_id=367197272]
+color = Color(0.07, 0.05, 0.04, 1)
+polygon = PackedVector2Array(0, 360, 640, 360, 640, 0, 0, 0)
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=1196765496]
+color = Color(0.2055, 0.1295, 0.0622, 1)
+polygon = PackedVector2Array(270, 360, 370, 360, 370, 230, 640, 230, 640, 130, 270, 130)
+
+[node name="Walls" type="StaticBody2D" parent="." unique_id=395112421]
+
+[node name="WallLeft" type="CollisionPolygon2D" parent="Walls" unique_id=1441850188]
+polygon = PackedVector2Array(0, 360, 270, 360, 270, 0, 0, 0)
+
+[node name="WallBottom" type="CollisionPolygon2D" parent="Walls" unique_id=884709884]
+polygon = PackedVector2Array(270, 130, 640, 130, 640, 0, 270, 0)
+
+[node name="WallTopRight" type="CollisionPolygon2D" parent="Walls" unique_id=333045273]
+polygon = PackedVector2Array(370, 360, 640, 360, 640, 230, 370, 230)
+
+[node name="DoorDown" type="Area2D" parent="." unique_id=712343166]
+position = Vector2(320, 359)
+script = ExtResource("1_h0aml")
+direction = Vector2i(0, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDown" unique_id=1763046890]
+z_index = 1
+shape = SubResource("RectangleShape2D_8djvs")
+
+[node name="DoorRight" type="Area2D" parent="." unique_id=1534385033]
+position = Vector2(639, 180)
+script = ExtResource("1_h0aml")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorRight" unique_id=855632697]
+z_index = 1
+shape = SubResource("RectangleShape2D_xkxey")
+
+[node name="RoomArea" type="Area2D" parent="." unique_id=614239221]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=336276663]
+position = Vector2(455, 245)
+shape = SubResource("RoomShape")
