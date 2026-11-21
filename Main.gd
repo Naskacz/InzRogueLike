@@ -1,45 +1,166 @@
 extends Node2D
 
-@export var room_scene: PackedScene
+@export var starting_room_scene: PackedScene
+@export var boss_room_scenes: Array[PackedScene]
+@export var room_scenes: Array[PackedScene]
 @export var player_scene: PackedScene
 @export var number_of_rooms: int = 8
 @export var room_size: Vector2 = Vector2(640, 360)
+@export var max_layout_attempts: int = 200
+
+const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
+const DOOR_NAMES = {
+	Vector2i.UP: "DoorUp",
+	Vector2i.DOWN: "DoorDown",
+	Vector2i.LEFT: "DoorLeft",
+	Vector2i.RIGHT: "DoorRight",
+}
+
 var game_ready: bool = false
+var room_registry: Dictionary = {}
+var room_instances: Dictionary = {}
+
 func _ready() -> void:
+	analyze_room_scenes()
 	generate_dungeon()
 
-func generate_dungeon() -> void:
-	var room_positions: Array[Vector2i] = []
-	var current_grid_pos = Vector2i(0, 0)
-	room_positions.append(current_grid_pos)
-	
-	while room_positions.size() < number_of_rooms:
-		var random_room = room_positions[randi() % room_positions.size()]
-		var directions = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
-		var random_dir = directions[randi() % directions.size()]
-		var next_grid_pos = random_room + random_dir
-		
-		if not room_positions.has(next_grid_pos):
-			room_positions.append(next_grid_pos)
-			
-	for i in range(room_positions.size()):
-		var grid_pos = room_positions[i]
-		var new_room = room_scene.instantiate()
-		
-		new_room.position = Vector2(grid_pos.x * room_size.x, grid_pos.y * room_size.y)
-		add_child(new_room)
-		new_room.name = "Room_" + str(grid_pos.x) + "_" + str(grid_pos.y)
-		
+# Zapisuje, w których kierunkach pokój ma drzwi (klucz: kierunek, wartość: bool).
+func analyze_room_scenes() -> void:
+	var all_scenes: Array[PackedScene] = []
+	all_scenes.append_array(room_scenes)
+	all_scenes.append_array(boss_room_scenes)
+	if starting_room_scene != null:
+		all_scenes.append(starting_room_scene)
+
+	for scene in all_scenes:
+		if scene == null or room_registry.has(scene.resource_path):
+			continue
+		var instance = scene.instantiate()
+		var doors := {}
+		for d in DIRS:
+			doors[d] = instance.has_node(DOOR_NAMES[d])
+		room_registry[scene.resource_path] = doors
+		instance.free()
+
+# Zwraca tylko te sceny, których drzwi dokładnie zgadzają się z sąsiadami w danej komórce.
+# Brak drzwi tam, gdzie jest sąsiad, i drzwi tam, gdzie go nie ma, są odrzucane.
+func get_matching_scenes(candidates: Array[PackedScene], grid_pos: Vector2i) -> Array[PackedScene]:
+	var result: Array[PackedScene] = []
+	for scene in candidates:
+		if scene == null or not room_registry.has(scene.resource_path):
+			continue
+		var doors = room_registry[scene.resource_path]
+		var fits := true
+		for d in DIRS:
+			if doors[d] != room_instances.has(grid_pos + d):
+				fits = false
+				break
+		if fits:
+			result.append(scene)
+	return result
+
+func count_neighbors(cell: Vector2i) -> int:
+	var n := 0
+	for d in DIRS:
+		if room_instances.has(cell + d):
+			n += 1
+	return n
+
+func distance_from_start(cell: Vector2i) -> int:
+	return abs(cell.x) + abs(cell.y)
+
+# Losuje układ komórek: start w (0,0) z czterema sąsiadami, reszta dorasta od istniejących.
+func build_layout() -> Array[Vector2i]:
+	var start := Vector2i.ZERO
+	var cells: Array[Vector2i] = [start]
+	for d in DIRS:
+		cells.append(start + d)
+	while cells.size() < number_of_rooms:
+		var base = cells[randi() % cells.size()]
+		var dir = DIRS[randi() % DIRS.size()]
+		var next_cell: Vector2i = base + dir
+		if not cells.has(next_cell):
+			cells.append(next_cell)
+	return cells
+
+# Przypisuje sceny do komórek. Zwraca pustą tablicę, jeśli któraś komórka nie ma pasującego pokoju.
+func assign_scenes(cells: Array[Vector2i]) -> Array:
+	room_instances.clear()
+	for c in cells:
+		room_instances[c] = true
+
+	var start := Vector2i.ZERO
+	var assignment: Array = []
+
+	# Pokój startowy: preferowany starting_room_scene, jeśli pasuje; inaczej dowolny pasujący.
+	var start_pool: Array[PackedScene] = []
+	if starting_room_scene != null:
+		start_pool.append(starting_room_scene)
+	start_pool.append_array(room_scenes)
+	var start_options := get_matching_scenes(start_pool, start)
+	if start_options.is_empty():
+		return []
+	var start_scene: PackedScene = starting_room_scene if start_options.has(starting_room_scene) else start_options.pick_random()
+	assignment.append({"pos": start, "scene": start_scene, "label": "StartRoom"})
+
+	# Pokój bossa: liść (jedno wejście) najdalej od startu, pasujący do wariantów bossa.
+	var boss_pool: Array[PackedScene] = []
+	boss_pool.append_array(boss_room_scenes)
+
+	var boss_candidates: Array[Vector2i] = []
+	for c in cells:
+		if c == start:
+			continue
+		if count_neighbors(c) != 1:
+			continue
+		if get_matching_scenes(boss_pool, c).is_empty():
+			continue
+		boss_candidates.append(c)
+	if boss_candidates.is_empty():
+		return []
+	boss_candidates.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
+		return distance_from_start(a) > distance_from_start(b))
+	var boss_pos: Vector2i = boss_candidates[0]
+	var boss_scene: PackedScene = get_matching_scenes(boss_pool, boss_pos).pick_random()
+	assignment.append({"pos": boss_pos, "scene": boss_scene, "label": "BossRoom"})
+
+	# Pozostałe pokoje: tylko z room_scenes, pasujące do sąsiadów.
+	for c in cells:
+		if c == start or c == boss_pos:
+			continue
+		var options := get_matching_scenes(room_scenes, c)
+		if options.is_empty():
+			return []
+		assignment.append({"pos": c, "scene": options.pick_random(), "label": "Room"})
+
+	return assignment
+
+func spawn_dungeon(assignment: Array) -> void:
+	for entry in assignment:
+		var pos: Vector2i = entry["pos"]
+		var room = entry["scene"].instantiate()
+		room.position = Vector2(pos.x * room_size.x, pos.y * room_size.y)
+		room.name = entry["label"] + "_" + str(pos.x) + "_" + str(pos.y)
+		add_child(room)
+
 	if player_scene != null:
 		var player = player_scene.instantiate()
-		var start_center = Vector2(0, 0) + (room_size / 2)
-		
+		var start_center := room_size / 2
 		player.position = start_center
 		add_child(player)
-		
+
 		var camera = $Camera2D
 		if camera:
 			camera.global_position = start_center
-	
+
 	await get_tree().physics_frame
 	game_ready = true
+
+func generate_dungeon() -> void:
+	for _attempt in range(max_layout_attempts):
+		var cells := build_layout()
+		var assignment := assign_scenes(cells)
+		if not assignment.is_empty():
+			spawn_dungeon(assignment)
+			return
+	push_error("Nie udało się wygenerować układu bez drzwi prowadzących w ścianę lub poza mapę.")
