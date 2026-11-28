@@ -1,5 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bgj3dsrv4gkjr"]
 
+[ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_718g2"]
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
 
 [sub_resource type="RectangleShape2D" id="DoorShape_Top"]
@@ -8,41 +9,47 @@ size = Vector2(100, 20)
 [sub_resource type="RectangleShape2D" id="RoomShape"]
 size = Vector2(400, 330)
 
-[node name="DeadEndVertical" type="Node2D"]
+[node name="DeadEndVertical" type="Node2D" unique_id=475293687]
+script = ExtResource("1_718g2")
 
-[node name="Background" type="Polygon2D" parent="."]
+[node name="Background" type="Polygon2D" parent="." unique_id=667509404]
 color = Color(0.07, 0.05, 0.04, 1)
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
-[node name="Floor" type="Polygon2D" parent="."]
+[node name="Floor" type="Polygon2D" parent="." unique_id=1185650027]
 color = Color(0.2055, 0.1295, 0.0622, 1)
 polygon = PackedVector2Array(120, 30, 520, 30, 520, 250, 370, 250, 370, 360, 270, 360, 270, 250, 120, 250)
 
-[node name="Walls" type="StaticBody2D" parent="."]
+[node name="Walls" type="StaticBody2D" parent="." unique_id=1334861243]
 
-[node name="WallTop" type="CollisionPolygon2D" parent="Walls"]
+[node name="WallTop" type="CollisionPolygon2D" parent="Walls" unique_id=886576040]
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 30, 0, 30)
 
-[node name="WallLeft" type="CollisionPolygon2D" parent="Walls"]
+[node name="WallLeft" type="CollisionPolygon2D" parent="Walls" unique_id=554369924]
 polygon = PackedVector2Array(0, 30, 120, 30, 120, 250, 270, 250, 270, 360, 0, 360)
 
-[node name="WallRight" type="CollisionPolygon2D" parent="Walls"]
+[node name="WallRight" type="CollisionPolygon2D" parent="Walls" unique_id=98543772]
 polygon = PackedVector2Array(520, 30, 640, 30, 640, 360, 370, 360, 370, 250, 520, 250)
 
-[node name="DoorDown" type="Area2D" parent="."]
-position = Vector2(320, 350)
+[node name="DoorDown" type="Area2D" parent="." unique_id=369104968]
+position = Vector2(320, 306)
 script = ExtResource("1_door")
 direction = Vector2i(0, 1)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDown"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorDown" unique_id=1907384081]
 shape = SubResource("DoorShape_Top")
 
-[node name="RoomArea" type="Area2D" parent="."]
+[node name="RoomArea" type="Area2D" parent="." unique_id=467950204]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=2055405965]
 position = Vector2(320, 195)
 shape = SubResource("RoomShape")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=671962193]
+position = Vector2(320, 180)
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=620923384]

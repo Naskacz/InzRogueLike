@@ -26,6 +26,6 @@ metadata/_custom_type_script = "uid://dd3icv2mxvcvq"
 [node name="HealthComponent" type="Node" parent="." unique_id=291215339]
 script = ExtResource("2_qi2p4")
 
-[node name="ProgressBar" type="ProgressBar" parent="." unique_id=1097515723]
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1097515723]
 offset_right = 4.0
 offset_bottom = 27.0

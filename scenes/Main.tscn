@@ -18,9 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://deyymbaq7kqod" path="res://scenes/rooms/corridor_corner_vflip.tscn" id="12_3p2gp"]
 [ext_resource type="PackedScene" uid="uid://pyonpyk720on" path="res://scenes/rooms/corridor_t_mirror.tscn" id="13_cvmbd"]
 [ext_resource type="PackedScene" uid="uid://c744kb1ul8w7u" path="res://scenes/rooms/corridor_t_vertical_mirror.tscn" id="14_ft6cd"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/corridor_t_vertical.tscn" id="15_bb450"]
+[ext_resource type="PackedScene" uid="uid://cwlekka1dwk2j" path="res://scenes/rooms/corridor_t_vertical.tscn" id="15_bb450"]
 [ext_resource type="PackedScene" uid="uid://dt31lnvc1khay" path="res://scenes/rooms/dead_end_mirror.tscn" id="16_bb450"]
-[ext_resource type="PackedScene" path="res://scenes/rooms/dead_end_vertical.tscn" id="17_nfivy"]
+[ext_resource type="PackedScene" uid="uid://bgj3dsrv4gkjr" path="res://scenes/rooms/dead_end_vertical.tscn" id="17_nfivy"]
 [ext_resource type="PackedScene" uid="uid://ky46p8lc2la2" path="res://scenes/rooms/dead_end_vertical_vflip.tscn" id="18_nfivy"]
 
 [sub_resource type="TileSet" id="TileSet_c2nmx"]

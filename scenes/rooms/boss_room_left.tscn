@@ -67,7 +67,7 @@ polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 position = Vector2(360, 170)
 
 [node name="DoorLeft" type="Area2D" parent="." unique_id=1610284931]
-position = Vector2(10, 180)
+position = Vector2(75, 180)
 script = ExtResource("1_a4jwq")
 direction = Vector2i(-1, 0)
 

@@ -6,5 +6,5 @@ func _ready():
 	$HealthComponent.setup($StatsManager.get_total_max_health())
 
 func _on_health_changed(current, max_hp):
-	$ProgressBar.max_value = max_hp
-	$ProgressBar.value = current
+	$HealthBar.max_value = max_hp
+	$HealthBar.value = current

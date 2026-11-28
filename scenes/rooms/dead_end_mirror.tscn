@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dt31lnvc1khay"]
 
+[ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_54ulc"]
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_orbtg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d31e2"]
@@ -9,6 +10,7 @@ size = Vector2(1, 100)
 size = Vector2(540, 220)
 
 [node name="DeadEnd" type="Node2D" unique_id=1855088590]
+script = ExtResource("1_54ulc")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1267267131]
 color = Color(0.07, 0.05, 0.04, 1)
@@ -30,9 +32,8 @@ polygon = PackedVector2Array(640, 230, 490, 230, 490, 290, 0, 290, 0, 360, 640, 
 polygon = PackedVector2Array(100, 70, 0, 70, 0, 290, 100, 290)
 
 [node name="DoorRight" type="Area2D" parent="." unique_id=1854570984]
-position = Vector2(639, 180)
+position = Vector2(597, 180)
 script = ExtResource("1_orbtg")
-direction = Vector2i(1, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorRight" unique_id=915689300]
 z_index = 1
@@ -47,3 +48,8 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=514067452]
 position = Vector2(370, 180)
 shape = SubResource("RoomShape")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1228184451]
+
+[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=1934486218]
+position = Vector2(320, 180)

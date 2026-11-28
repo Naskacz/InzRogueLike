@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://co28dcge002v0" path="res://player.gd" id="1_i3pqv"]
 [ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="1_onrkg"]
 [ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://characters/warrior.tres" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://scenes/player/progress_bar.gd" id="4_lvxji"]
+[ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://health_component.gd" id="5_p47bc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
 animations = [{
@@ -17,7 +19,7 @@ size = Vector2(46, 58)
 
 [node name="Player" type="CharacterBody2D" unique_id=1012443771 groups=["Player"]]
 z_index = 2
-collision_mask = 5
+collision_mask = 7
 script = ExtResource("1_i3pqv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1538675174]
@@ -33,3 +35,23 @@ shape = SubResource("RectangleShape2D_sweqy")
 script = ExtResource("1_onrkg")
 base_data = ExtResource("2_i3pqv")
 metadata/_custom_type_script = "uid://dd3icv2mxvcvq"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1364244802]
+script = ExtResource("5_p47bc")
+metadata/_custom_type_script = "uid://da5nhxyfjp0d"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=389069567]
+
+[node name="HealthBar" type="ProgressBar" parent="CanvasLayer" unique_id=20932000 node_paths=PackedStringArray("health_component")]
+custom_minimum_size = Vector2(200, 24)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -27.0
+offset_right = 4.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+script = ExtResource("4_lvxji")
+health_component = NodePath("../../HealthComponent")

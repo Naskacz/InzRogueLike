@@ -27,7 +27,7 @@ polygon = PackedVector2Array(0, 0, 270, 0, 270, 360, 0, 360)
 polygon = PackedVector2Array(370, 0, 640, 0, 640, 360, 370, 360)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=892415782]
-position = Vector2(320, 1)
+position = Vector2(320, 35)
 script = ExtResource("1_door")
 direction = Vector2i(0, -1)
 
@@ -36,7 +36,7 @@ z_index = 1
 shape = SubResource("RectangleShape2D_yrlkc")
 
 [node name="DoorDown" type="Area2D" parent="." unique_id=244357245]
-position = Vector2(320, 359)
+position = Vector2(320, 327)
 script = ExtResource("1_door")
 direction = Vector2i(0, 1)
 

@@ -33,7 +33,7 @@ polygon = PackedVector2Array(270, 230, 640, 230, 640, 360, 270, 360)
 polygon = PackedVector2Array(370, 0, 640, 0, 640, 130, 370, 130)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=712343166]
-position = Vector2(320, 1)
+position = Vector2(320, 35)
 script = ExtResource("1_door")
 direction = Vector2i(0, -1)
 
@@ -42,7 +42,7 @@ z_index = 1
 shape = SubResource("RectangleShape2D_8djvs")
 
 [node name="DoorRight" type="Area2D" parent="." unique_id=1534385033]
-position = Vector2(639, 180)
+position = Vector2(597, 180)
 script = ExtResource("1_door")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DoorRight" unique_id=855632697]

@@ -8,34 +8,47 @@ size = Vector2(20, 100)
 [sub_resource type="RectangleShape2D" id="RoomShape"]
 size = Vector2(570, 300)
 
-[node name="BossRoomSide" type="Node2D" unique_id=1988035242]
-scale = Vector2(-1, 1)
+[node name="BossRoomRight" type="Node2D" unique_id=1988035242]
 
 [node name="Background" type="Polygon2D" parent="." unique_id=755340567]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.07, 0.05, 0.04, 1)
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1344812221]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.26, 0.09, 0.09, 1)
 polygon = PackedVector2Array(160, 20, 480, 20, 570, 110, 570, 230, 480, 320, 160, 320, 70, 230, 0, 230, 0, 130, 70, 130, 70, 110)
 
 [node name="Pillar1" type="Polygon2D" parent="." unique_id=15085937]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.12, 0.09, 0.07, 1)
 polygon = PackedVector2Array(180, 80, 220, 80, 220, 120, 180, 120)
 
 [node name="Pillar2" type="Polygon2D" parent="." unique_id=1723138865]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.12, 0.09, 0.07, 1)
 polygon = PackedVector2Array(420, 80, 460, 80, 460, 120, 420, 120)
 
 [node name="Pillar3" type="Polygon2D" parent="." unique_id=2127676807]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.12, 0.09, 0.07, 1)
 polygon = PackedVector2Array(180, 240, 220, 240, 220, 280, 180, 280)
 
 [node name="Pillar4" type="Polygon2D" parent="." unique_id=925502922]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 color = Color(0.12, 0.09, 0.07, 1)
 polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1550088210]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 
 [node name="WallTop" type="CollisionPolygon2D" parent="Walls" unique_id=1852689120]
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 20, 0, 20)
@@ -65,17 +78,21 @@ polygon = PackedVector2Array(180, 240, 220, 240, 220, 280, 180, 280)
 polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 
 [node name="BossSpawn" type="Marker2D" parent="." unique_id=1463432364]
-position = Vector2(360, 170)
+position = Vector2(340, 170)
+scale = Vector2(-1, 1)
 
-[node name="DoorLeft" type="Area2D" parent="." unique_id=464906079]
-position = Vector2(10, 180)
+[node name="DoorRight" type="Area2D" parent="." unique_id=464906079]
+position = Vector2(570, 180)
+scale = Vector2(-1, 1)
 script = ExtResource("1_door")
 direction = Vector2i(-1, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorLeft" unique_id=2092525694]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorRight" unique_id=2092525694]
 shape = SubResource("DoorShape_Side")
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=1288432685]
+position = Vector2(640, 0)
+scale = Vector2(-1, 1)
 collision_layer = 0
 collision_mask = 0
 monitoring = false

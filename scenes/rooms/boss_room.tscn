@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cchmuq32hafb0"]
 
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_hkx70"]
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/enemy.tscn" id="2_cirqo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rmaf1"]
 size = Vector2(100, 1)
@@ -9,6 +11,8 @@ size = Vector2(100, 1)
 size = Vector2(500, 340)
 
 [node name="BossRoom" type="Node2D" unique_id=596641444]
+script = ExtResource("1_hkx70")
+enemy_scene = ExtResource("2_cirqo")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1830915291]
 color = Color(0.07, 0.05, 0.04, 1)
@@ -66,8 +70,13 @@ polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 [node name="BossSpawn" type="Marker2D" parent="." unique_id=284482943]
 position = Vector2(320, 150)
 
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1554314658]
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=701731081]
+position = Vector2(201, 178)
+
 [node name="DoorDown" type="Area2D" parent="." unique_id=1094646026]
-position = Vector2(320, 359)
+position = Vector2(320, 321)
 script = ExtResource("1_door")
 direction = Vector2i(0, 1)
 
@@ -77,8 +86,6 @@ shape = SubResource("RectangleShape2D_rmaf1")
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=292170204]
 collision_layer = 0
-collision_mask = 0
-monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1178846900]

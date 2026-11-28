@@ -74,7 +74,7 @@ polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 position = Vector2(320, 150)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=1094646026]
-position = Vector2(320, 1)
+position = Vector2(320, 38)
 script = ExtResource("1_s8kau")
 direction = Vector2i(0, 1)
 
