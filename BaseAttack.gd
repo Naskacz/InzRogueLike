@@ -2,11 +2,14 @@ extends Area2D
 
 var attacker_stats: StatsManager 
 var direction = Vector2.ZERO
-var speed = 0.0
+@export var speed: float = 0.0
 var damage_category = Enums.DamageCategory.PHYSICAL
 var hit_targets: Array = []
 
 func _ready() -> void:
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
+
 	# Obsługa animacji i usuwania obiektu
 	if has_node("AnimatedSprite2D"):
 		var sprite = $AnimatedSprite2D

@@ -5,9 +5,12 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_8wdj2"]
 
 [node name="MagicProjectile" type="Area2D" unique_id=1162486233]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_jucil")
+speed = 200.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=929194832]
+shape = SubResource("CircleShape2D_8wdj2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=483208160]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=929194832]
-shape = SubResource("CircleShape2D_8wdj2")

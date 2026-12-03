@@ -1,14 +1,36 @@
 [gd_scene format=3 uid="uid://d2rvdbjyc2iw4"]
 
 [ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_265pn"]
+[ext_resource type="Texture2D" uid="uid://bjm1c2g5qfy1b" path="res://assets/Arrow.png" id="2_lpn6h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wdj2"]
+size = Vector2(24, 8)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yy6ty"]
+atlas = ExtResource("2_lpn6h")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bnb4b"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yy6ty")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Arrow" type="Area2D" unique_id=1894215910]
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("1_265pn")
-speed = 800.0
+speed = 400.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=243417172]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_8wdj2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1913641804]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AnimatedSprite2D" unique_id=243417172]
-shape = SubResource("RectangleShape2D_8wdj2")
+scale = Vector2(1.5, 2)
+sprite_frames = SubResource("SpriteFrames_bnb4b")
