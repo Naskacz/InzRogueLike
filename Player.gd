@@ -2,6 +2,7 @@ extends CharacterBody2D
 
 @onready var stats_manager = $StatsManager
 @onready var sprite = $AnimatedSprite2D
+var _cooldown: float = 0.0
 
 func _ready():
 	if GameManager.selected_stats:
@@ -9,6 +10,7 @@ func _ready():
 	
 	if stats_manager.base_data and stats_manager.base_data.character_animations:
 		sprite.sprite_frames = stats_manager.base_data.character_animations
+		$AnimatedSprite2D.scale = stats_manager.base_data.sprite_scale
 		sprite.play("idle")
 
 func _physics_process(_delta):
@@ -24,6 +26,8 @@ func _physics_process(_delta):
 	else:
 		sprite.play("idle")
 		velocity = Vector2.ZERO 
+	if _cooldown > 0.0:
+		_cooldown -= _delta
 
 func _update_animation(dir: Vector2):
 	if dir.x > 0:
@@ -38,7 +42,7 @@ func _update_animation(dir: Vector2):
 		sprite.play("idle")
 
 func _input(event):
-	if event.is_action_pressed("attack") and not event.is_echo(): 
+	if event.is_action_pressed("attack") and not event.is_echo() and _cooldown <=0.0: 
 		attack()
 
 func attack():
@@ -47,20 +51,21 @@ func attack():
 		return
 	var scene = stats_manager.base_data.attack_scene
 	var attack_instance = scene.instantiate()
-	
 	var direction = (get_global_mouse_position() - global_position).normalized()
 	var offset = 40 
 	
 	attack_instance.attacker_stats = self.stats_manager
 
 	if attack_instance.speed <= 0:
-		# --- WOJOWNIK (ATAK WRĘCZ) ---
 		add_child(attack_instance) 
 		attack_instance.position = direction * offset 
 	else:
-		# --- MAG / ŁOWCA (POCISK) ---
 		get_parent().add_child(attack_instance) 
 		attack_instance.global_position = global_position + (direction * offset)
 		attack_instance.direction = direction
 	
 	attack_instance.rotation = direction.angle()
+	
+	var attack_speed = stats_manager.get_total_attack_speed()
+	_cooldown = 1/attack_speed
+	

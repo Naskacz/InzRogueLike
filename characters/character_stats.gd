@@ -38,7 +38,7 @@ class_name CharacterStats
 @export_group("Visuals")
 @export var character_animations: SpriteFrames
 @export var attack_scene: PackedScene
-
+@export var sprite_scale: Vector2 = Vector2.ONE
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

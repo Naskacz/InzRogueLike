@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 func _ready():
 	$HealthComponent.health_changed.connect(_on_health_changed)
-	$HealthComponent.died.connect(queue_free) # Znika po śmierci
+	$HealthComponent.died.connect(queue_free)
 	$HealthComponent.setup($StatsManager.get_total_max_health())
 
 func _on_health_changed(current, max_hp):

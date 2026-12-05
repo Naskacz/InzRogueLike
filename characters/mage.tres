@@ -15,4 +15,5 @@ magic_damage = 2
 attack_speed = 0.9
 character_animations = ExtResource("1_tlaf7")
 attack_scene = ExtResource("1_ulblj")
+sprite_scale = Vector2(2, 2)
 metadata/_custom_type_script = "uid://fvc0jablaok3"
