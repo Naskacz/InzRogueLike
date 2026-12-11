@@ -10,8 +10,12 @@ func _ready() -> void:
 	var fill_style := StyleBoxFlat.new()
 	fill_style.bg_color = Color(0.2, 0.8, 0.2)
 	add_theme_stylebox_override("fill", fill_style)
-
 	add_theme_color_override("font_color", Color.WHITE)
+
+	if health_component == null:
+		var player := get_tree().get_first_node_in_group("Player")
+		if player:
+			health_component = player.get_node_or_null("HealthComponent")
 
 	if health_component:
 		health_component.health_changed.connect(_on_health_changed)

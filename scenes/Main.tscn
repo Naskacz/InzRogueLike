@@ -22,8 +22,15 @@
 [ext_resource type="PackedScene" uid="uid://dt31lnvc1khay" path="res://scenes/rooms/dead_end_mirror.tscn" id="16_bb450"]
 [ext_resource type="PackedScene" uid="uid://bgj3dsrv4gkjr" path="res://scenes/rooms/dead_end_vertical.tscn" id="17_nfivy"]
 [ext_resource type="PackedScene" uid="uid://ky46p8lc2la2" path="res://scenes/rooms/dead_end_vertical_vflip.tscn" id="18_nfivy"]
+[ext_resource type="PackedScene" uid="uid://de3us45p142mk" path="res://scenes/UserInterface.tscn" id="23_ebg2g"]
 
 [sub_resource type="TileSet" id="TileSet_c2nmx"]
+navigation_layer_0/layers = 1
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_8wdj2"]
+parsed_geometry_type = 1
+parsed_collision_mask = 1
+agent_radius = 30.0
 
 [node name="Main" type="Node2D" unique_id=1938521491]
 script = ExtResource("1_r0du0")
@@ -33,6 +40,12 @@ room_scenes = Array[PackedScene]([ExtResource("4_lhr70"), ExtResource("5_wp0k4")
 player_scene = ExtResource("1_uu6xs")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1303524626]
+visible = false
 tile_set = SubResource("TileSet_c2nmx")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=373759841]
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="." unique_id=1765859237]
+navigation_polygon = SubResource("NavigationPolygon_8wdj2")
+
+[node name="UserInterface" parent="." unique_id=2021771800 instance=ExtResource("23_ebg2g")]

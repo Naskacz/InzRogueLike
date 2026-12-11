@@ -7,6 +7,7 @@ extends Node2D
 @export var number_of_rooms: int = 5
 @export var room_size: Vector2 = Vector2(640, 360)
 @export var max_layout_attempts: int = 200
+@onready var nav_region: NavigationRegion2D = $NavigationRegion2D
 
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const DOOR_NAMES = {
@@ -136,13 +137,23 @@ func assign_scenes(cells: Array[Vector2i]) -> Array:
 	return assignment
 
 func spawn_dungeon(assignment: Array) -> void:
+	var min_grid := Vector2i.ZERO
+	var max_grid := Vector2i.ZERO
 	for entry in assignment:
 		var pos: Vector2i = entry["pos"]
+		min_grid.x = min(min_grid.x, pos.x)
+		min_grid.y = min(min_grid.y, pos.y)
+		max_grid.x = max(max_grid.x, pos.x)
+		max_grid.y = max(max_grid.y, pos.y)
+		
 		var room = entry["scene"].instantiate()
 		room.position = Vector2(pos.x * room_size.x, pos.y * room_size.y)
 		room.name = entry["label"] + "_" + str(pos.x) + "_" + str(pos.y)
-		add_child(room)
-
+		nav_region.add_child(room)
+		
+	await get_tree().physics_frame
+	if nav_region:
+		_bake_dungeon_navigation(min_grid, max_grid)	
 	if player_scene != null:
 		var player = player_scene.instantiate()
 		var start_center := room_size / 2
@@ -153,8 +164,28 @@ func spawn_dungeon(assignment: Array) -> void:
 		if camera:
 			camera.global_position = start_center
 
-	await get_tree().physics_frame
 	game_ready = true
+
+func _bake_dungeon_navigation(min_grid: Vector2i, max_grid: Vector2i) -> void:
+	var nav_poly := nav_region.navigation_polygon
+	if not nav_poly:
+		nav_poly = NavigationPolygon.new()
+		nav_region.navigation_polygon = nav_poly
+
+	nav_poly.clear_outlines()
+	
+	var top_left := Vector2(min_grid.x * room_size.x, min_grid.y * room_size.y)
+	var bottom_right := Vector2((max_grid.x + 1) * room_size.x, (max_grid.y + 1) * room_size.y)
+
+	var outline := PackedVector2Array([
+		top_left,
+		Vector2(bottom_right.x, top_left.y),
+		bottom_right,
+		Vector2(top_left.x, bottom_right.y)
+	])
+
+	nav_poly.add_outline(outline)
+	nav_region.bake_navigation_polygon(false)
 
 func generate_dungeon() -> void:
 	for _attempt in range(max_layout_attempts):

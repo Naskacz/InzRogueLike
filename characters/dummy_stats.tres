@@ -5,4 +5,10 @@
 [resource]
 script = ExtResource("1_5wddo")
 profession = 1
+strength = 0
+intellect = 0
+agility = 0
+movement_speed = 60
+max_health = 10
+attack_damage = 10
 metadata/_custom_type_script = "uid://fvc0jablaok3"

@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://de3us45p142mk"]
+
+[ext_resource type="Script" uid="uid://d1rrvnfneoen6" path="res://scenes/user_interface.gd" id="1_6oa2v"]
+[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="1_7sn1e"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8wdj2"]
+
+[node name="UserInterface" type="CanvasLayer" unique_id=2021771800]
+script = ExtResource("1_6oa2v")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1484118971]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -191.0
+offset_right = 232.0
+grow_vertical = 0
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1750209607]
+layout_mode = 2
+
+[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1893461410]
+layout_mode = 2
+
+[node name="StatsGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/StatsPanel" unique_id=1392801616]
+layout_mode = 2
+
+[node name="AttackDamageValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=1103809106]
+layout_mode = 2
+
+[node name="DefenseValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=697447777]
+layout_mode = 2
+
+[node name="MovementSpeedValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=945171584]
+layout_mode = 2
+
+[node name="AttackSpeedValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=911052373]
+layout_mode = 2
+
+[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=2124612991]
+custom_minimum_size = Vector2(200, 24)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+show_percentage = false
+script = ExtResource("1_7sn1e")
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=249229096]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_8wdj2")
+
+[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1431367812]
+layout_mode = 2
+
+[node name="XPBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=7351849]
+layout_mode = 2

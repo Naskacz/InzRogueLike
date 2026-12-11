@@ -6,7 +6,7 @@
 
 [node name="MagicProjectile" type="Area2D" unique_id=1162486233]
 collision_layer = 0
-collision_mask = 3
+collision_mask = 7
 script = ExtResource("1_jucil")
 speed = 200.0
 

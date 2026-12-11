@@ -5,10 +5,7 @@
 [ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://health_component.gd" id="2_qi2p4"]
 [ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/dummy_stats.tres" id="3_iifgy"]
 [ext_resource type="Texture2D" uid="uid://dmnvx5sst871r" path="res://assets/basic_goblin.png" id="5_c4w8v"]
-[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://progress_bar.gd" id="5_xwavj"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_i3pqv"]
-size = Vector2(57, 64)
+[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="5_xwavj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
 atlas = ExtResource("5_c4w8v")
@@ -157,14 +154,17 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lpn6h"]
+size = Vector2(56, 64)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_c2nmx"]
+radius = 22.022715
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1083758721]
 collision_layer = 2
-collision_mask = 5
+collision_mask = 7
+motion_mode = 1
 script = ExtResource("1_qi2p4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1528407199]
-position = Vector2(-0.5, 0)
-shape = SubResource("RectangleShape2D_i3pqv")
 
 [node name="StatsManager" type="Node" parent="." unique_id=1973981573]
 script = ExtResource("1_4gyqm")
@@ -186,3 +186,15 @@ health_component = NodePath("../HealthComponent")
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_8wdj2")
 animation = &"walk_up"
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2048879360]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1802235094]
+collision_layer = 4
+collision_mask = 7
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1528407199]
+shape = SubResource("RectangleShape2D_lpn6h")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1191728134]
+shape = SubResource("CircleShape2D_c2nmx")

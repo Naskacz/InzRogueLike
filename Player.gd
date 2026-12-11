@@ -7,6 +7,7 @@ var _cooldown: float = 0.0
 func _ready():
 	if GameManager.selected_stats:
 		stats_manager.base_data = GameManager.selected_stats
+	$HealthComponent.setup(stats_manager.get_total_max_health())
 	
 	if stats_manager.base_data and stats_manager.base_data.character_animations:
 		sprite.sprite_frames = stats_manager.base_data.character_animations
@@ -69,3 +70,7 @@ func attack():
 	var attack_speed = stats_manager.get_total_attack_speed()
 	_cooldown = 1/attack_speed
 	
+
+
+func _on_stats_manager_stats_changed() -> void:
+	pass # Replace with function body.
