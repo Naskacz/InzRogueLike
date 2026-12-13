@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var stats_manager = $StatsManager
+@export var xp_reward: float = 100.0
 var damage_category = Enums.DamageCategory.PHYSICAL
 var player
 var _player_in_contact: Node2D = null
@@ -12,7 +13,7 @@ func _ready():
 	$Area2D.body_entered.connect(_on_contact_body_entered)
 	$Area2D.body_exited.connect(_on_contact_body_exited)
 	$HealthComponent.health_changed.connect(_on_health_changed)
-	$HealthComponent.died.connect(queue_free)
+	$HealthComponent.died.connect(_on_died)
 	$HealthComponent.setup($StatsManager.get_total_max_health())
 	player = get_tree().get_first_node_in_group("Player")
 	
@@ -63,7 +64,15 @@ func _deal_contact_damage(target: Node2D) -> void:
 	if health and target_stats and stats_manager:
 		var result = CombatFormulas.calculate_damage(stats_manager, target_stats, damage_category)
 		health.take_damage(result.amount)
-
+		
+func _on_died() -> void:
+	if is_instance_valid(player):
+		var player_stats = player.get_node_or_null("StatsManager")
+		if player_stats:
+			player_stats.add_xp(xp_reward)
+	
+	queue_free()
+	
 func _update_animation() -> void:
 	if not sprite:
 		return

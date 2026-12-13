@@ -13,6 +13,9 @@ func _ready():
 		sprite.sprite_frames = stats_manager.base_data.character_animations
 		$AnimatedSprite2D.scale = stats_manager.base_data.sprite_scale
 		sprite.play("idle")
+	var ui = get_tree().get_first_node_in_group("UserInterface")
+	if ui: 
+		ui.bind_player(self)
 
 func _physics_process(_delta):
 	var dir := Vector2.ZERO
