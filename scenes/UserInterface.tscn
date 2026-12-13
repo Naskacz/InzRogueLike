@@ -5,10 +5,12 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_8wdj2"]
 
-[node name="UserInterface" type="CanvasLayer" unique_id=2021771800]
+[node name="UserInterface" type="CanvasLayer" unique_id=2021771800 groups=["UserInterface"]]
+process_mode = 3
 script = ExtResource("1_6oa2v")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1484118971]
+[node name="HUD" type="MarginContainer" parent="." unique_id=1484118971]
+unique_name_in_owner = true
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -20,28 +22,36 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1750209607]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1750209607]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="StatsPanel" type="PanelContainer" parent="MarginContainer/VBoxContainer" unique_id=1893461410]
+[node name="StatsPanel" type="PanelContainer" parent="HUD/VBoxContainer" unique_id=1893461410]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="StatsGrid" type="GridContainer" parent="MarginContainer/VBoxContainer/StatsPanel" unique_id=1392801616]
+[node name="StatsGrid" type="GridContainer" parent="HUD/VBoxContainer/StatsPanel" unique_id=1392801616]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AttackDamageValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=1103809106]
+[node name="AttackDamageValue" type="Label" parent="HUD/VBoxContainer/StatsPanel/StatsGrid" unique_id=1103809106]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="DefenseValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=697447777]
+[node name="DefenseValue" type="Label" parent="HUD/VBoxContainer/StatsPanel/StatsGrid" unique_id=697447777]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="MovementSpeedValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=945171584]
+[node name="MovementSpeedValue" type="Label" parent="HUD/VBoxContainer/StatsPanel/StatsGrid" unique_id=945171584]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="AttackSpeedValue" type="Label" parent="MarginContainer/VBoxContainer/StatsPanel/StatsGrid" unique_id=911052373]
+[node name="AttackSpeedValue" type="Label" parent="HUD/VBoxContainer/StatsPanel/StatsGrid" unique_id=911052373]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="HealthBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=2124612991]
+[node name="HealthBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=2124612991]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 24)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.95, 0.95, 1)
@@ -50,14 +60,193 @@ theme_override_constants/outline_size = 2
 show_percentage = false
 script = ExtResource("1_7sn1e")
 
-[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer/HealthBar" unique_id=249229096]
+[node name="HealthLabel" type="Label" parent="HUD/VBoxContainer/HealthBar" unique_id=249229096]
+unique_name_in_owner = true
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 label_settings = SubResource("LabelSettings_8wdj2")
 
-[node name="HealthLabel" type="Label" parent="MarginContainer/VBoxContainer" unique_id=1431367812]
+[node name="XPBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=7351849]
+unique_name_in_owner = true
 layout_mode = 2
 
-[node name="XPBar" type="ProgressBar" parent="MarginContainer/VBoxContainer" unique_id=7351849]
+[node name="DeathScreen" type="ColorRect" parent="." unique_id=308715000]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.78431374)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DeathScreen" unique_id=2113902705]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="DeathScreen/VBoxContainer" unique_id=838895356]
+layout_mode = 2
+text = "You Died"
+
+[node name="RestartButton" type="Button" parent="DeathScreen/VBoxContainer" unique_id=1530122767]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="QuitButton" type="Button" parent="DeathScreen/VBoxContainer" unique_id=706495239]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[node name="PauseMenu" type="ColorRect" parent="." unique_id=1079226455]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu" unique_id=302252891]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -53.0
+offset_top = -64.0
+offset_right = 53.0
+offset_bottom = 64.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PauseMenu/VBoxContainer" unique_id=1847013997]
+layout_mode = 2
+text = "Game Paused"
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1613426307]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Resume"
+
+[node name="PauseRestartButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=305861082]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Restart"
+
+[node name="PauseQuitButton" type="Button" parent="PauseMenu/VBoxContainer" unique_id=1848701467]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quit"
+
+[node name="FullStatsMarginContainer" type="MarginContainer" parent="." unique_id=2031007937]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="FullStats" type="PanelContainer" parent="FullStatsMarginContainer" unique_id=731784460]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="GridContainer" type="GridContainer" parent="FullStatsMarginContainer/FullStats" unique_id=45240801]
+layout_mode = 2
+
+[node name="strength" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1605681345]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="intellect" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=354124907]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="agility" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1396479475]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="movement_speed" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1345162794]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="max_health" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=422909259]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="armor" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1829122777]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="resistance" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1881024604]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="current_level" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=816454534]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="current_xp" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1579374808]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="required_xp" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=2062892597]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="xp_multiplier" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1069771219]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="attack_damage" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1856746532]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="magic_damage" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=798730855]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="attack_speed" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=144358096]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="life_steal" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1292258260]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="armor_penetration" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1881201865]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="resistance_penetration" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=221368241]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="crit_chance" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1627985822]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="physical_crit_multiplier" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1637195011]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="magic_crit_multiplier" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=119258404]
+unique_name_in_owner = true
 layout_mode = 2

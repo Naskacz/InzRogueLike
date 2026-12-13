@@ -1,38 +1,114 @@
 extends CanvasLayer
 
-@onready var health_bar: ProgressBar = $MarginContainer/VBoxContainer/HealthBar
-@onready var health_label: Label = $MarginContainer/VBoxContainer/HealthBar/HealthLabel
+@onready var health_bar: ProgressBar = %HealthBar
+@onready var health_label: Label = %HealthLabel
+@onready var full_stats_panel: Control = %FullStats
 
-@onready var attack_damage_value: Label = $MarginContainer/VBoxContainer/StatsPanel/StatsGrid/AttackDamageValue
-@onready var defense_value: Label = $MarginContainer/VBoxContainer/StatsPanel/StatsGrid/DefenseValue
-@onready var movement_speed_value: Label = $MarginContainer/VBoxContainer/StatsPanel/StatsGrid/MovementSpeedValue
-@onready var attack_speed_value: Label = $MarginContainer/VBoxContainer/StatsPanel/StatsGrid/AttackSpeedValue
+@onready var death_screen: Control = %DeathScreen
+@onready var pause_menu: Control = %PauseMenu
+#FullStats
+@onready var strength: Label = %strength
+@onready var intellect: Label = %intellect
+@onready var agility: Label = %agility
+@onready var movement_speed: Label = %movement_speed
+@onready var max_health: Label = %max_health
+@onready var armor: Label = %armor
+@onready var resistance: Label = %resistance
+@onready var current_level: Label = %current_level
+@onready var current_xp: Label = %current_xp
+@onready var required_xp: Label = %required_xp
+@onready var xp_multiplier: Label = %xp_multiplier
+@onready var attack_damage: Label = %attack_damage
+@onready var magic_damage: Label = %magic_damage
+@onready var attack_speed: Label = %attack_speed
+@onready var crit_chance: Label = %crit_chance
+@onready var life_steal: Label = %life_steal
+@onready var armor_penetration: Label = %armor_penetration
+@onready var resistance_penetration: Label = %resistance_penetration
+@onready var physical_crit_multiplier: Label = %physical_crit_multiplier
+@onready var magic_crit_multiplier: Label = %magic_crit_multiplier
+#BasicStats
+@onready var attack_damage_value: Label = %AttackDamageValue
+@onready var defense_value: Label = %DefenseValue
+@onready var movement_speed_value: Label = %MovementSpeedValue
+@onready var attack_speed_value: Label = %AttackSpeedValue
 
 var _player_stats: Node = null
 var _player_health: Node = null
+var _is_dead: bool = false
 
 func _ready() -> void:
+	_reset_ui_state()
+	
+	%RestartButton.pressed.connect(_on_restart_pressed)
+	%QuitButton.pressed.connect(_on_quit_pressed)
+	%ResumeButton.pressed.connect(_toggle_pause)
+	%PauseRestartButton.pressed.connect(_on_restart_pressed)
+	%PauseQuitButton.pressed.connect(_on_quit_pressed)
+	
 	await get_tree().process_frame
-	_connect_to_player()
-
-func _connect_to_player() -> void:
 	var player = get_tree().get_first_node_in_group("Player")
-	if not is_instance_valid(player):
-		return
+	if is_instance_valid(player):
+		bind_player(player)
 
+func _reset_ui_state() -> void:
+	_is_dead = false
+	full_stats_panel.visible = false
+	death_screen.visible = false
+	pause_menu.visible = false
+	get_tree().paused = false
+
+func bind_player(player: Node) -> void:
+	_reset_ui_state()
 	_player_health = player.get_node_or_null("HealthComponent")
 	_player_stats = player.get_node_or_null("StatsManager")
-
 	if _player_health:
-		_player_health.health_changed.connect(_on_health_changed)
+		if not _player_health.health_changed.is_connected(_on_health_changed):
+			_player_health.health_changed.connect(_on_health_changed)
+		if _player_health.has_signal("died") and not _player_health.died.is_connected(_on_player_died):
+			_player_health.died.connect(_on_player_died)
+
 		if "current_health" in _player_health and "max_health" in _player_health:
 			_on_health_changed(_player_health.current_health, _player_health.max_health)
 
 	if _player_stats:
-		if _player_stats.has_signal("stats_changed"):
-			_player_stats.stats_changed.connect(_update_stats_display)
+		if _player_stats.has_signal("stats_changed") and not _player_stats.stats_changed.is_connected(_update_all_stats):
+			_player_stats.stats_changed.connect(_update_all_stats)
 		_update_stats_display()
+		_update_all_stats()
 
+	
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause_game") and not _is_dead:
+		_toggle_pause()
+		get_viewport().set_input_as_handled()
+	if not _is_dead and not get_tree().paused:
+		if event.is_action_pressed("toggle_stats"):
+			_update_all_stats()
+			full_stats_panel.visible = true
+		elif event.is_action_released("toggle_stats"):
+			full_stats_panel.visible = false
+func _toggle_pause() -> void:
+	var new_pause_state := not get_tree().paused
+	get_tree().paused = new_pause_state
+	pause_menu.visible = new_pause_state
+	if new_pause_state:
+		full_stats_panel.visible = false
+		
+func _on_player_died() -> void:
+	_is_dead = true
+	full_stats_panel.visible = false
+	pause_menu.visible = false
+	death_screen.visible = true
+	get_tree().paused = true
+	
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+	
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+	
 func _on_health_changed(current: float, max_hp: float) -> void:
 	health_bar.max_value = max_hp
 	health_bar.value = current
@@ -45,3 +121,28 @@ func _update_stats_display() -> void:
 	defense_value.text = str(int(_player_stats.get_total_armor())) + "|" + str(int(_player_stats.get_total_resistance()))
 	movement_speed_value.text = str(int(_player_stats.get_total_movement_speed()))
 	attack_speed_value.text = "%.2f" % _player_stats.get_total_attack_speed()
+	
+func _update_all_stats() -> void:
+	if not is_instance_valid(_player_stats):
+		return
+	strength.text = "strength: " + str(int(_player_stats.get_total_strength()))
+	intellect.text = "intellect: " + str(int(_player_stats.get_total_intellect()))
+	agility.text = "agility: " + str(int(_player_stats.get_total_agility()))
+	movement_speed.text = "movement speed: " + str(int(_player_stats.get_total_movement_speed()))
+	max_health.text = "max health: " + str(int(_player_stats.get_total_max_health()))
+	armor.text = "armor: " + str(int(_player_stats.get_total_armor()))
+	resistance.text = "resistance: " + str(int(_player_stats.get_total_resistance()))
+	current_level.text = "current level: " + str(int(_player_stats.current_level))
+	current_xp.text = "current xp: " + str(int(_player_stats.current_xp))
+	required_xp.text = "required xp: " + str(int(_player_stats.get_required_xp()))
+	xp_multiplier.text = "xp multiplier: %.2f" % _player_stats.get_total_xp_multiplier()
+	attack_damage.text = "attack damage: " + str(int(_player_stats.get_total_attack_damage()))
+	magic_damage.text = "magic damage: " + str(int(_player_stats.get_total_magic_damage()))
+	attack_speed.text = "attack speed: %.2f" % _player_stats.get_total_attack_speed()
+	life_steal.text = "life steal: " + str(int(_player_stats.get_total_life_steal()))
+	armor_penetration.text = "armor penetration: " + str(int(_player_stats.get_total_armor_penetration()))
+	resistance_penetration.text = "resistance penetration: " + str(int(_player_stats.get_total_resistance_penetration()))
+	crit_chance.text = "crit chance: %.2f" % _player_stats.get_total_crit_chance()
+	physical_crit_multiplier.text = "physical crit multiplier: %.2f" % _player_stats.get_total_physical_crit_multiplier()
+	magic_crit_multiplier.text = "magic crit multiplier: %.2f" % _player_stats.get_total_magic_crit_multiplier()
+	
