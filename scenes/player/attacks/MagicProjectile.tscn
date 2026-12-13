@@ -1,16 +1,38 @@
 [gd_scene format=3 uid="uid://bbm7k0lqghbab"]
 
 [ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_jucil"]
+[ext_resource type="Texture2D" uid="uid://ub1kwt17ywob" path="res://assets/MagicProjectile.png" id="2_u4i87"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8wdj2"]
+radius = 5.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dyg8r"]
+atlas = ExtResource("2_u4i87")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6oa2v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dyg8r")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="MagicProjectile" type="Area2D" unique_id=1162486233]
 collision_layer = 0
 collision_mask = 7
 script = ExtResource("1_jucil")
 speed = 200.0
+damage_category = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=929194832]
 shape = SubResource("CircleShape2D_8wdj2")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=483208160]
+sprite_frames = SubResource("SpriteFrames_6oa2v")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

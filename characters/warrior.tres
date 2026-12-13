@@ -8,6 +8,8 @@
 script = ExtResource("1_8ji7p")
 profession = 1
 strength = 5
+intellect = 0
+agility = 0
 health_regen = 1
 strength_gain = 1
 attack_damage = 2

@@ -3,8 +3,8 @@ class_name StatsManager
 
 @export var base_data: CharacterStats
 
-var current_level: int = 1
-var current_xp: int = 0
+@export var current_level: int = 1
+@export var current_xp: int = 0
 var equipped_items: Array[ItemStats] = []
 
 func sum_item_bonus(property_name: String) -> float:
@@ -26,7 +26,7 @@ func get_total_movement_speed() -> int:
 	return base_data.movement_speed + int(sum_item_bonus("movement_speed")) + get_total_agility()*2
 	
 func get_total_max_health() -> int:
-	return base_data.max_health + int(sum_item_bonus("health")) + (current_level-1) * base_data.max_health_gain
+	return base_data.max_health + int(sum_item_bonus("health")) + (current_level-1) * base_data.max_health_gain + get_total_strength()*0.1
 func get_total_armor()-> int:
 	return base_data.armor + int(sum_item_bonus("armor"))
 func get_total_resistance()-> int:

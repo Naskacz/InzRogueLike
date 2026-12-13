@@ -8,6 +8,7 @@
 collision_layer = 0
 collision_mask = 7
 script = ExtResource("1_3d6ux")
+damage_category = 2
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1873456662]
 

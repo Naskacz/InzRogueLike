@@ -3,7 +3,7 @@ extends Area2D
 var attacker_stats: StatsManager 
 var direction = Vector2.ZERO
 @export var speed: float = 0.0
-var damage_category = Enums.DamageCategory.PHYSICAL
+@export var damage_category = Enums.DamageCategory.PHYSICAL
 var hit_targets: Array = []
 
 func _ready() -> void:
