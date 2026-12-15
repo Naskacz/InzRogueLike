@@ -70,7 +70,6 @@ func _on_died() -> void:
 		var player_stats = player.get_node_or_null("StatsManager")
 		if player_stats:
 			player_stats.add_xp(xp_reward)
-	
 	queue_free()
 	
 func _update_animation() -> void:

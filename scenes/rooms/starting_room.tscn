@@ -14,12 +14,12 @@ size = Vector2(560, 280)
 [node name="Starting_Room" type="Node2D" unique_id=783136944]
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1389421904]
-color = Color(0.07, 0.05, 0.04, 1)
+color = Color(0, 0, 0, 1)
 polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=945124658]
 color = Color(0.26, 0.09, 0.09, 1)
-polygon = PackedVector2Array(40, 40, 600, 40, 600, 320, 40, 320)
+polygon = PackedVector2Array(40, 40, 270, 40, 270, 0, 370, 0, 370, 40, 600, 40, 600, 130, 640, 130, 640, 230, 600, 230, 600, 320, 370, 320, 370, 360, 270, 360, 270, 320, 40, 320, 40, 230, 0, 230, 0, 130, 40, 130)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=1793526551]
 z_index = 1

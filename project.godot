@@ -23,6 +23,7 @@ config/icon="res://icon.svg"
 
 GameManager="*res://game/game_manager.gd"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+MetaProgression="*uid://d0245qev8fqlr"
 
 [display]
 

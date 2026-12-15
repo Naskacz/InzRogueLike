@@ -125,6 +125,7 @@ func _update_stats_display() -> void:
 func _update_all_stats() -> void:
 	if not is_instance_valid(_player_stats):
 		return
+	_update_stats_display()
 	strength.text = "strength: " + str(int(_player_stats.get_total_strength()))
 	intellect.text = "intellect: " + str(int(_player_stats.get_total_intellect()))
 	agility.text = "agility: " + str(int(_player_stats.get_total_agility()))

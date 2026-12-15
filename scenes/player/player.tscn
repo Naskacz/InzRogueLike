@@ -33,6 +33,7 @@ shape = SubResource("RectangleShape2D_sweqy")
 [node name="StatsManager" type="Node" parent="." unique_id=1534194752]
 script = ExtResource("1_onrkg")
 base_data = ExtResource("2_i3pqv")
+is_player = true
 metadata/_custom_type_script = "uid://dd3icv2mxvcvq"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1364244802]
@@ -41,4 +42,5 @@ metadata/_custom_type_script = "uid://da5nhxyfjp0d"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=389069567]
 
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="health_changed" from="HealthComponent" to="HealthComponent" method="_on_health_changed"]
