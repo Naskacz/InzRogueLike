@@ -6,6 +6,8 @@ extends CanvasLayer
 
 @onready var death_screen: Control = %DeathScreen
 @onready var pause_menu: Control = %PauseMenu
+@onready var level_up_screen: Control = %LevelUpScreen
+@onready var card_buttons: Array[Button] = [%Card1, %Card2, %Card3]
 #FullStats
 @onready var strength: Label = %strength
 @onready var intellect: Label = %intellect
@@ -36,6 +38,8 @@ extends CanvasLayer
 var _player_stats: Node = null
 var _player_health: Node = null
 var _is_dead: bool = false
+var _current_choices: Array[Dictionary] = []
+var _pending_level_ups: int = 0
 
 func _ready() -> void:
 	_reset_ui_state()
@@ -45,7 +49,10 @@ func _ready() -> void:
 	%ResumeButton.pressed.connect(_toggle_pause)
 	%PauseRestartButton.pressed.connect(_on_restart_pressed)
 	%PauseQuitButton.pressed.connect(_on_quit_pressed)
-	
+
+	for i in range(card_buttons.size()):
+		card_buttons[i].pressed.connect(_on_card_pressed.bind(i))
+		
 	await get_tree().process_frame
 	var player = get_tree().get_first_node_in_group("Player")
 	if is_instance_valid(player):
@@ -53,6 +60,9 @@ func _ready() -> void:
 
 func _reset_ui_state() -> void:
 	_is_dead = false
+	_pending_level_ups = 0
+	_current_choices.clear()
+	level_up_screen.visible = false
 	full_stats_panel.visible = false
 	death_screen.visible = false
 	pause_menu.visible = false
@@ -67,18 +77,79 @@ func bind_player(player: Node) -> void:
 			_player_health.health_changed.connect(_on_health_changed)
 		if _player_health.has_signal("died") and not _player_health.died.is_connected(_on_player_died):
 			_player_health.died.connect(_on_player_died)
-
 		if "current_health" in _player_health and "max_health" in _player_health:
 			_on_health_changed(_player_health.current_health, _player_health.max_health)
 
 	if _player_stats:
 		if _player_stats.has_signal("stats_changed") and not _player_stats.stats_changed.is_connected(_update_all_stats):
 			_player_stats.stats_changed.connect(_update_all_stats)
+		if _player_stats.has_signal("leveled_up") and not _player_stats.leveled_up.is_connected(_on_player_leveled_up):
+			_player_stats.leveled_up.connect(_on_player_leveled_up)
 		_update_stats_display()
 		_update_all_stats()
+func _on_player_leveled_up(_new_level: int) -> void:
+	if _is_dead:
+		return
+	if is_instance_valid(_player_stats) and is_instance_valid(_player_health):
+		var new_max_hp: int = _player_stats.get_total_max_health()
+		var level_diff: int = max(0, new_max_hp - _player_health.max_health)
+		if level_diff > 0:
+			_player_health.max_health = new_max_hp
+			_player_health.current_health += level_diff
+			_on_health_changed(_player_health.current_health, _player_health.max_health)
+	_pending_level_ups +=1
+	
+	if not level_up_screen.visible:
+		_show_next_level_up_screen()
 
+func _show_next_level_up_screen() -> void:
+	full_stats_panel.visible = false
+	pause_menu.visible = false
+	
+	var excluded: Array[String] = []
+	if is_instance_valid(_player_stats) and _player_stats.base_data:
+		excluded = _player_stats.base_data.excluded_upgrades
+		
+	_current_choices = UpgradePool.roll_three_upgrades(excluded)
+	
+	for i in range(card_buttons.size()):
+		var btn: Button = card_buttons[i]
+		var choice: Dictionary = _current_choices[i]
+		
+		var value_str: String = ("+%.2f" % choice["value"]) if choice["is_float"] else ("+%d" % int(choice["value"]))
+		btn.text = "[%s]\n\n%s\n%s" % [choice["rarity_name"].to_upper(), choice["title"], value_str]
+		btn.modulate = choice["color"]
+	
+	level_up_screen.visible = true
+	get_tree().paused = true
+
+func _on_card_pressed(card_index: int) -> void:
+	if card_index < 0 or card_index >= _current_choices.size():
+		return
+		
+	var chosen: Dictionary = _current_choices[card_index]
+	
+	if is_instance_valid(_player_stats):
+		var old_max_hp: int = _player_stats.get_total_max_health()
+		_player_stats.add_run_bonus(chosen["stat"], chosen["value"])
+		
+		var new_max_hp: int = _player_stats.get_total_max_health()
+		if new_max_hp > old_max_hp and is_instance_valid(_player_health):
+			var diff: float = float(new_max_hp - old_max_hp)
+			if "max_health" in _player_health and "current_health" in _player_health:
+				_player_health.max_health = new_max_hp
+				_player_health.current_health += diff
+				_on_health_changed(_player_health.current_health, _player_health.max_health)
+	_pending_level_ups -= 1
+	if _pending_level_ups > 0:
+		_show_next_level_up_screen()
+	else: 
+		level_up_screen.visible = false
+		get_tree().paused = false
 	
 func _unhandled_input(event: InputEvent) -> void:
+	if level_up_screen.visible or _is_dead:
+		return
 	if event.is_action_pressed("pause_game") and not _is_dead:
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
@@ -100,6 +171,7 @@ func _on_player_died() -> void:
 	full_stats_panel.visible = false
 	pause_menu.visible = false
 	death_screen.visible = true
+	level_up_screen.visible = false
 	get_tree().paused = true
 	
 func _on_restart_pressed() -> void:
@@ -146,4 +218,3 @@ func _update_all_stats() -> void:
 	crit_chance.text = "crit chance: %.2f" % _player_stats.get_total_crit_chance()
 	physical_crit_multiplier.text = "physical crit multiplier: %.2f" % _player_stats.get_total_physical_crit_multiplier()
 	magic_crit_multiplier.text = "magic crit multiplier: %.2f" % _player_stats.get_total_magic_crit_multiplier()
-	

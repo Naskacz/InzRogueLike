@@ -16,4 +16,5 @@ attack_damage = 2
 character_animations = ExtResource("1_pvt6f")
 attack_scene = ExtResource("1_bcdll")
 sprite_scale = Vector2(4, 4)
+excluded_upgrades = Array[String](["magic_damage", "magic_crit_multiplier"])
 metadata/_custom_type_script = "uid://fvc0jablaok3"

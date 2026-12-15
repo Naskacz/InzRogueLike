@@ -27,7 +27,6 @@ func _spawn_all_enemies() -> void:
 		if marker is Marker2D:
 			var enemy = enemy_scene.instantiate()
 			enemy.global_position = marker.global_position
-			# call_deferred zapobiega błędom silnika fizyki podczas kolizji
 			get_tree().current_scene.add_child.call_deferred(enemy)
 	if boss_spawn:
 		var marker = boss_spawn

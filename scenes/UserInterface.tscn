@@ -250,3 +250,44 @@ layout_mode = 2
 [node name="magic_crit_multiplier" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=119258404]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="LevelUpScreen" type="ColorRect" parent="." unique_id=2108960265]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LevelUpScreen" unique_id=1544602309]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -500.0
+offset_top = -210.0
+offset_right = 500.0
+offset_bottom = 210.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Card1" type="Button" parent="LevelUpScreen/HBoxContainer" unique_id=347973383]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Card2" type="Button" parent="LevelUpScreen/HBoxContainer" unique_id=576658433]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Card3" type="Button" parent="LevelUpScreen/HBoxContainer" unique_id=716495818]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3

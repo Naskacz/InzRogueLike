@@ -10,6 +10,8 @@ var permanent_bonuses: Dictionary = {
 	"armor": 0.0,
 	"resistance": 0.0,
 	"movement_speed": 0.0,
+	"attack_damage": 0.0,
+	"magic_damage": 0.0,
 	"attack_speed": 0.0,
 	"life_steal": 0.0,
 	"armor_penetration": 0.0,

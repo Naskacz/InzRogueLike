@@ -40,6 +40,8 @@ class_name CharacterStats
 @export var attack_scene: PackedScene
 @export var sprite_scale: Vector2 = Vector2.ONE
 
+@export_group("Excluded Upgrades")
+@export var excluded_upgrades: Array[String] = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
