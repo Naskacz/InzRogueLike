@@ -227,10 +227,6 @@ layout_mode = 2
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="life_steal" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1292258260]
-unique_name_in_owner = true
-layout_mode = 2
-
 [node name="armor_penetration" type="Label" parent="FullStatsMarginContainer/FullStats/GridContainer" unique_id=1881201865]
 unique_name_in_owner = true
 layout_mode = 2

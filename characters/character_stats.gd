@@ -29,7 +29,7 @@ class_name CharacterStats
 @export var magic_damage: int = 0
 @export var attack_speed: float = 1
 @export var crit_chance: float = 0.01
-@export var lifesteal: int = 0
+#@export var lifesteal: int = 0
 @export var armor_penetration: int = 0
 @export var resistance_penetration: int = 0
 @export var physical_crit_multiplier: float = 1.25
@@ -48,5 +48,5 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass

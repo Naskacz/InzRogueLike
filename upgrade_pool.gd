@@ -19,7 +19,7 @@ const UPGRADE_POOL := [
 	{ "stat": "attack_speed", "title": "Attack Speed", "base_value": 0.10, "is_float": true },
 	{ "stat": "movement_speed", "title": "Movement Speed", "base_value": 15.0, "is_float": false },
 	{ "stat": "crit_chance", "title": "Crit Chance", "base_value": 0.03, "is_float": true },
-	{ "stat": "life_steal", "title": "Life Steal", "base_value": 2.0, "is_float": false },
+	#{ "stat": "life_steal", "title": "Life Steal", "base_value": 2.0, "is_float": false },
 ]
 static func roll_three_upgrades(excluded_stats: Array[String] = []) -> Array[Dictionary]:
 	var available: Array[Dictionary] = []

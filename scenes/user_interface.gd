@@ -24,7 +24,6 @@ extends CanvasLayer
 @onready var magic_damage: Label = %magic_damage
 @onready var attack_speed: Label = %attack_speed
 @onready var crit_chance: Label = %crit_chance
-@onready var life_steal: Label = %life_steal
 @onready var armor_penetration: Label = %armor_penetration
 @onready var resistance_penetration: Label = %resistance_penetration
 @onready var physical_crit_multiplier: Label = %physical_crit_multiplier
@@ -212,7 +211,6 @@ func _update_all_stats() -> void:
 	attack_damage.text = "attack damage: " + str(int(_player_stats.get_total_attack_damage()))
 	magic_damage.text = "magic damage: " + str(int(_player_stats.get_total_magic_damage()))
 	attack_speed.text = "attack speed: %.2f" % _player_stats.get_total_attack_speed()
-	life_steal.text = "life steal: " + str(int(_player_stats.get_total_life_steal()))
 	armor_penetration.text = "armor penetration: " + str(int(_player_stats.get_total_armor_penetration()))
 	resistance_penetration.text = "resistance penetration: " + str(int(_player_stats.get_total_resistance_penetration()))
 	crit_chance.text = "crit chance: %.2f" % _player_stats.get_total_crit_chance()

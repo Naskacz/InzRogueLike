@@ -18,7 +18,7 @@ func _ready() -> void:
 		_apply_meta_progression()
 		
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	pass
 #func sum_item_bonus(property_name: String) -> float:
 #	var total = 0.0
@@ -30,20 +30,20 @@ func _process(delta: float) -> void:
 #	return total
 
 func get_total_strength() -> int:
-	return base_data.strength +  (current_level-1)* base_data.strength_gain + get_bonus("strength")
+	return base_data.strength +  (current_level-1)* base_data.strength_gain + int(get_bonus("strength"))
 func get_total_intellect() -> int:
-	return base_data.intellect +  (current_level-1)*base_data.intellect_gain + get_bonus("intellect")
+	return base_data.intellect +  (current_level-1)*base_data.intellect_gain + int(get_bonus("intellect"))
 func get_total_agility() -> int:
-	return base_data.agility +  (current_level-1)*base_data.agility_gain + get_bonus("agility")
+	return base_data.agility +  (current_level-1)*base_data.agility_gain + int(get_bonus("agility"))
 func get_total_movement_speed() -> int:
-	return base_data.movement_speed + get_total_agility()*2 + get_bonus("movement_speed")
+	return base_data.movement_speed + get_total_agility()*2 + int(get_bonus("movement_speed"))
 	
 func get_total_max_health() -> int:
-	return base_data.max_health + (current_level-1) * base_data.max_health_gain + get_total_strength()*0.1 + get_bonus("max_health")
+	return base_data.max_health + (current_level-1) * base_data.max_health_gain + int(get_total_strength()*0.1) + int(get_bonus("max_health"))
 func get_total_armor()-> int:
-	return base_data.armor + get_bonus("armor")
+	return base_data.armor + int(get_bonus("armor"))
 func get_total_resistance()-> int:
-	return base_data.resistance + get_bonus("resistance")
+	return base_data.resistance + int(get_bonus("resistance"))
 
 func get_total_xp_multiplier() -> float:
 	return base_data.xp_multiplier + get_total_intellect()*0.2 + get_bonus("xp_multiplier")
@@ -77,12 +77,12 @@ func get_total_attack_speed() -> float:
 	return result
 func get_total_crit_chance() -> float:
 	return base_data.crit_chance + get_bonus("crit_chance")
-func get_total_life_steal() -> int:
-	return base_data.lifesteal + get_bonus("life_steal")
+#func get_total_life_steal() -> int:
+	#return base_data.lifesteal + get_bonus("life_steal")
 func get_total_armor_penetration() -> int:
-	return base_data.armor_penetration + get_bonus("armor_penetration")
+	return base_data.armor_penetration + int(get_bonus("armor_penetration"))
 func get_total_resistance_penetration() -> int:
-	return base_data.resistance_penetration + get_bonus("resistance_penetration")
+	return base_data.resistance_penetration + int(get_bonus("resistance_penetration"))
 func get_total_physical_crit_multiplier() -> float:
 	var base = base_data.physical_crit_multiplier
 	var scaling = max(get_total_strength()*0.1, get_total_agility()*0.05)

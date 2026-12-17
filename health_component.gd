@@ -22,5 +22,5 @@ func take_damage(amount: int):
 	if current_health <= 0:
 		died.emit()
 
-func _on_health_changed(current_health: Variant, max_health: Variant) -> void:
-	pass # Replace with function body.
+#func _on_health_changed(current_health: Variant, max_health: Variant) -> void:
+	#pass # Replace with function body.
