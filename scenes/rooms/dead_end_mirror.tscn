@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_54ulc"]
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_orbtg"]
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/enemy.tscn" id="2_gf7k0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d31e2"]
 size = Vector2(1, 100)
@@ -11,6 +12,7 @@ size = Vector2(540, 220)
 
 [node name="DeadEnd" type="Node2D" unique_id=1855088590]
 script = ExtResource("1_54ulc")
+enemy_scene = ExtResource("2_gf7k0")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1267267131]
 color = Color(0.07, 0.05, 0.04, 1)
@@ -41,8 +43,6 @@ shape = SubResource("RectangleShape2D_d31e2")
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=158705696]
 collision_layer = 0
-collision_mask = 0
-monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=514067452]

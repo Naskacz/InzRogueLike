@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bqrcr2skve0hb"]
 
+[ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_d6gib"]
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/enemy.tscn" id="2_nrwie"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbw6i"]
 size = Vector2(1, 100)
@@ -9,6 +11,8 @@ size = Vector2(1, 100)
 size = Vector2(640, 100)
 
 [node name="CorridorHorizontal" type="Node2D" unique_id=1351567787]
+script = ExtResource("1_d6gib")
+enemy_scene = ExtResource("2_nrwie")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1610268368]
 color = Color(0.07, 0.05, 0.04, 1)
@@ -45,8 +49,6 @@ shape = SubResource("RectangleShape2D_tbw6i")
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=2089817330]
 collision_layer = 0
-collision_mask = 0
-monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1052472372]

@@ -68,7 +68,6 @@ color = Color(0.20553407, 0.12945381, 0.062205493, 1)
 metadata/_edit_use_anchors_ = true
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=1668544505]
-monitoring = false
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=652076073]

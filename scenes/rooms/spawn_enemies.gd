@@ -15,7 +15,6 @@ func _ready() -> void:
 func _on_room_area_body_entered(body: Node2D) -> void:
 	if _has_spawned or not body.is_in_group("Player"):
 		return
-	
 	if not enemy_scene:
 		push_warning("Brak przypisanej sceny enemy_scene w pokoju: " + name)
 		return
