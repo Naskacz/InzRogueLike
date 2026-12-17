@@ -19,21 +19,21 @@ polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=1900847156]
 color = Color(0.2055, 0.1295, 0.0622, 1)
-polygon = PackedVector2Array(270, 0, 370, 0, 370, 100, 430, 100, 430, 130, 640, 130, 640, 230, 430, 230, 430, 260, 370, 260, 370, 360, 270, 360, 270, 260, 210, 260, 210, 230, 0, 230, 0, 130, 210, 130, 210, 100, 270, 100)
+polygon = PackedVector2Array(270, 0, 370, 0, 370, 70, 460, 70, 460, 130, 640, 130, 640, 230, 470, 230, 470, 290, 370, 290, 370, 360, 270, 360, 270, 290, 180, 290, 180, 230, 0, 230, 0, 130, 180, 130, 180, 70, 270, 70)
 
 [node name="Walls" type="StaticBody2D" parent="." unique_id=1327422226]
 
 [node name="WallTopLeft" type="CollisionPolygon2D" parent="Walls" unique_id=1230599792]
-polygon = PackedVector2Array(0, 0, 270, 0, 270, 100, 210, 100, 210, 130, 0, 130)
+polygon = PackedVector2Array(0, 0, 270, 0, 270, 70, 180, 70, 180, 130, 0, 130)
 
 [node name="WallTopRight" type="CollisionPolygon2D" parent="Walls" unique_id=765308321]
-polygon = PackedVector2Array(370, 0, 640, 0, 640, 130, 430, 130, 430, 100, 370, 100)
+polygon = PackedVector2Array(370, 0, 640, 0, 640, 130, 460, 130, 460, 70, 370, 70)
 
 [node name="WallBottomRight" type="CollisionPolygon2D" parent="Walls" unique_id=445327283]
-polygon = PackedVector2Array(640, 230, 640, 360, 370, 360, 370, 260, 430, 260, 430, 230)
+polygon = PackedVector2Array(640, 230, 640, 360, 370, 360, 370, 290, 470, 290, 470, 230)
 
 [node name="WallBottomLeft" type="CollisionPolygon2D" parent="Walls" unique_id=1944492510]
-polygon = PackedVector2Array(0, 230, 210, 230, 210, 260, 270, 260, 270, 360, 0, 360)
+polygon = PackedVector2Array(0, 230, 180, 230, 180, 290, 270, 290, 270, 360, 0, 360)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=1993323510]
 position = Vector2(320, 33)
@@ -80,3 +80,17 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1720066392]
 position = Vector2(320, 180)
 shape = SubResource("RoomShape")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=5957487]
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=1260169119]
+position = Vector2(225, 100)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=1603836767]
+position = Vector2(415, 100)
+
+[node name="EnemySpawn3" type="Marker2D" parent="SpawnPoints" unique_id=62219316]
+position = Vector2(225, 260)
+
+[node name="EnemySpawn4" type="Marker2D" parent="SpawnPoints" unique_id=142164414]
+position = Vector2(415, 260)

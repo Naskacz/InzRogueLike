@@ -73,7 +73,10 @@ position = Vector2(320, 150)
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1554314658]
 
 [node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=701731081]
-position = Vector2(201, 178)
+position = Vector2(200, 180)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=1089739598]
+position = Vector2(440, 180)
 
 [node name="DoorDown" type="Area2D" parent="." unique_id=1094646026]
 position = Vector2(320, 321)

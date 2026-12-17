@@ -66,6 +66,14 @@ polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 [node name="BossSpawn" type="Marker2D" parent="." unique_id=1711114623]
 position = Vector2(360, 170)
 
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=130688191]
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=540706366]
+position = Vector2(320, 100)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=216657667]
+position = Vector2(320, 260)
+
 [node name="DoorLeft" type="Area2D" parent="." unique_id=1610284931]
 position = Vector2(75, 180)
 script = ExtResource("1_a4jwq")

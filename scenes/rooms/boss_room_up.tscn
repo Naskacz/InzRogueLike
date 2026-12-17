@@ -71,7 +71,15 @@ polygon = PackedVector2Array(180, 240, 220, 240, 220, 280, 180, 280)
 polygon = PackedVector2Array(420, 240, 460, 240, 460, 280, 420, 280)
 
 [node name="BossSpawn" type="Marker2D" parent="." unique_id=284482943]
-position = Vector2(320, 150)
+position = Vector2(320, 194)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1237522750]
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=1016187315]
+position = Vector2(200, 180)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=213424935]
+position = Vector2(440, 180)
 
 [node name="DoorUp" type="Area2D" parent="." unique_id=1094646026]
 position = Vector2(320, 38)

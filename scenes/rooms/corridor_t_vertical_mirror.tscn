@@ -65,3 +65,11 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1955936350]
 position = Vector2(185, 180)
 shape = SubResource("RoomShape")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1141509803]
+
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=424827064]
+position = Vector2(230, 180)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=1066427881]
+position = Vector2(320, 180)

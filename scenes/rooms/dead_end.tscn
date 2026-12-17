@@ -53,4 +53,7 @@ shape = SubResource("RoomShape")
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1333604585]
 
 [node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=872834245]
-position = Vector2(320, 180)
+position = Vector2(460, 110)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=422983101]
+position = Vector2(460, 250)

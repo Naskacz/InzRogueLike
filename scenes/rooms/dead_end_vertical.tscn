@@ -49,7 +49,10 @@ monitorable = false
 position = Vector2(320, 195)
 shape = SubResource("RoomShape")
 
-[node name="SpawnPoints" type="Node2D" parent="." unique_id=671962193]
-position = Vector2(320, 180)
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1219989691]
 
-[node name="Marker2D" type="Marker2D" parent="SpawnPoints" unique_id=620923384]
+[node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=2024474993]
+position = Vector2(180, 110)
+
+[node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=1302162702]
+position = Vector2(460, 110)
