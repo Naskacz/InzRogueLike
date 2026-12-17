@@ -14,6 +14,7 @@ size = Vector2(1, 100)
 size = Vector2(640, 360)
 
 [node name="CrossRoom" type="Node2D" unique_id=1112263247]
+scale = Vector2(2, 2)
 script = ExtResource("1_a1kxe")
 enemy_scene = ExtResource("2_ugr7r")
 

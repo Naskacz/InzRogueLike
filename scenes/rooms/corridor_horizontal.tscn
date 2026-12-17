@@ -11,6 +11,7 @@ size = Vector2(1, 100)
 size = Vector2(640, 100)
 
 [node name="CorridorHorizontal" type="Node2D" unique_id=1351567787]
+scale = Vector2(2, 2)
 script = ExtResource("1_d6gib")
 enemy_scene = ExtResource("2_nrwie")
 

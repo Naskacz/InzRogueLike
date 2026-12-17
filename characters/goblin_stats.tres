@@ -1,14 +1,14 @@
 [gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://dnccsn1uemnte"]
 
-[ext_resource type="Script" uid="uid://fvc0jablaok3" path="res://characters/character_stats.gd" id="1_5wddo"]
+[ext_resource type="Script" uid="uid://fvc0jablaok3" path="res://characters/character_stats.gd" id="1_2gp5i"]
 
 [resource]
-script = ExtResource("1_5wddo")
+script = ExtResource("1_2gp5i")
 profession = 1
 strength = 0
 intellect = 0
 agility = 0
-movement_speed = 60
+movement_speed = 150
 max_health = 10
 attack_damage = 10
 metadata/_custom_type_script = "uid://fvc0jablaok3"

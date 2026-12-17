@@ -11,6 +11,7 @@ size = Vector2(100, 20)
 size = Vector2(400, 330)
 
 [node name="DeadEndVertical" type="Node2D" unique_id=1415231753]
+scale = Vector2(2, 2)
 script = ExtResource("1_e5n66")
 enemy_scene = ExtResource("2_an4q1")
 

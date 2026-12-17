@@ -7,11 +7,11 @@
 [resource]
 script = ExtResource("1_dwkm0")
 profession = 3
+strength = 0
 intellect = 0
 agility = 5
-movement_speed = 150
+movement_speed = 110
 max_health = 90
-health_regen = 1
 agility_gain = 1
 attack_damage = 1
 attack_speed = 1.2

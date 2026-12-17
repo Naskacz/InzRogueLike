@@ -12,6 +12,7 @@ size = Vector2(1, 100)
 size = Vector2(560, 280)
 
 [node name="Starting_Room" type="Node2D" unique_id=783136944]
+scale = Vector2(2, 2)
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1389421904]
 color = Color(0, 0, 0, 1)

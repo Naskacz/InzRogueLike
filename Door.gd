@@ -9,7 +9,7 @@ func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		var camera = get_viewport().get_camera_2d()
 		if camera:
-			var room_size = Vector2(640, 360)
+			var room_size = Vector2(640, 360)*2
 			
 			# Pobieramy rodzica drzwi (czyli konkretny pokój, w którym stoi gracz)
 			var current_room = get_parent()

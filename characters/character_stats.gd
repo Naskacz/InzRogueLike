@@ -13,7 +13,6 @@ class_name CharacterStats
 @export var max_health: int = 100
 @export var armor: int = 0
 @export var resistance: int = 0
-@export var health_regen: int = 0
 
 @export_group("Leveling")
 @export var xp_multiplier: float = 1.0

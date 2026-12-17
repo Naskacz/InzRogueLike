@@ -11,6 +11,7 @@ size = Vector2(20, 100)
 size = Vector2(570, 300)
 
 [node name="BossRoomSide" type="Node2D" unique_id=1156345875]
+scale = Vector2(2, 2)
 script = ExtResource("1_yfdro")
 enemy_scene = ExtResource("2_ii1nx")
 
