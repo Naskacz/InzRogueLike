@@ -30,23 +30,28 @@ func _process(_delta: float) -> void:
 #	return total
 
 func get_total_strength() -> int:
-	return base_data.strength +  (current_level-1)* base_data.strength_gain + int(get_bonus("strength"))
+	return base_data.strength + (current_level - 1) * base_data.strength_gain + int(get_bonus("strength"))
+
 func get_total_intellect() -> int:
-	return base_data.intellect +  (current_level-1)*base_data.intellect_gain + int(get_bonus("intellect"))
+	return base_data.intellect + (current_level - 1) * base_data.intellect_gain + int(get_bonus("intellect"))
+
 func get_total_agility() -> int:
-	return base_data.agility +  (current_level-1)*base_data.agility_gain + int(get_bonus("agility"))
+	return base_data.agility + (current_level - 1) * base_data.agility_gain + int(get_bonus("agility"))
+
 func get_total_movement_speed() -> int:
-	return base_data.movement_speed + get_total_agility()*2 + int(get_bonus("movement_speed"))
-	
+	return roundi(base_data.movement_speed + get_total_agility() * 0.5 + get_bonus("movement_speed"))
+
 func get_total_max_health() -> int:
-	return base_data.max_health + (current_level-1) * base_data.max_health_gain + int(get_total_strength()*0.1) + int(get_bonus("max_health"))
-func get_total_armor()-> int:
-	return base_data.armor + int(get_bonus("armor"))
-func get_total_resistance()-> int:
-	return base_data.resistance + int(get_bonus("resistance"))
+	return roundi(base_data.max_health + (current_level - 1) * base_data.max_health_gain + get_total_strength() * 3.0 + get_bonus("max_health"))
+
+func get_total_armor() -> int:
+	return roundi(base_data.armor + get_bonus("armor"))
+
+func get_total_resistance() -> int:
+	return roundi(base_data.resistance + get_bonus("resistance"))
 
 func get_total_xp_multiplier() -> float:
-	return base_data.xp_multiplier + get_total_intellect()*0.2 + get_bonus("xp_multiplier")
+	return base_data.xp_multiplier + get_total_intellect() * 0.05 + get_bonus("xp_multiplier")
 	
 func add_xp(amount: int):
 	current_xp += ceil(amount*get_total_xp_multiplier())
@@ -55,44 +60,42 @@ func add_xp(amount: int):
 		level_up()
 	stats_changed.emit()
 func get_required_xp() -> int:
-	return current_level * 100
+	return int(50 * pow(current_level, 1.35))
 func level_up():
 	current_level += 1
 	stats_changed.emit()
 	leveled_up.emit(current_level)
 func get_total_attack_damage() -> int:
-	var base = base_data.attack_damage
-	var scaling = max(get_total_strength()*0.5, get_total_agility()*0.2)
-	var result = base + scaling + get_bonus("attack_damage")
-	return int(result)
+	var scaling = max(get_total_strength() * 0.75, get_total_agility() * 0.5)
+	return roundi(base_data.attack_damage + scaling + get_bonus("attack_damage"))
+
 func get_total_magic_damage() -> int:
-	var base = base_data.magic_damage
-	var scaling = get_total_intellect()
-	var result = base + scaling + get_bonus("magic_damage")
-	return int(result)
+	return roundi(base_data.magic_damage + get_total_intellect() * 1 + get_bonus("magic_damage"))
+
 func get_total_attack_speed() -> float:
-	var base = base_data.attack_speed
-	var scaling = get_total_agility()*0.05
-	var result = base + scaling + get_bonus("attack_speed")
-	return result
+	return base_data.attack_speed + get_total_agility() * 0.03 + get_bonus("attack_speed")
+
 func get_total_crit_chance() -> float:
-	return base_data.crit_chance + get_bonus("crit_chance")
-#func get_total_life_steal() -> int:
-	#return base_data.lifesteal + get_bonus("life_steal")
-func get_total_armor_penetration() -> int:
-	return base_data.armor_penetration + int(get_bonus("armor_penetration"))
-func get_total_resistance_penetration() -> int:
-	return base_data.resistance_penetration + int(get_bonus("resistance_penetration"))
+	return min(0.75, base_data.crit_chance + get_bonus("crit_chance"))
+
 func get_total_physical_crit_multiplier() -> float:
 	var base = base_data.physical_crit_multiplier
-	var scaling = max(get_total_strength()*0.1, get_total_agility()*0.05)
+	var scaling = max(get_total_strength()*0.03, get_total_agility()*0.02)
 	var result = base + scaling + get_bonus("physical_crit_multiplier")
 	return result
+	
 func get_total_magic_crit_multiplier() -> float:
 	var base = base_data.magic_crit_multiplier
-	var scaling = get_total_intellect()*0.2
+	var scaling = get_total_intellect()*0.05
 	var result = base + scaling + get_bonus("magic_crit_multiplier")
 	return result
+	
+func get_total_armor_penetration() -> int:
+	return roundi(base_data.armor_penetration + get_bonus("armor_penetration"))
+
+func get_total_resistance_penetration() -> int:
+	return roundi(base_data.resistance_penetration + get_bonus("resistance_penetration"))
+
 func get_run_gained_stats() -> Dictionary:
 	var gained := run_bonuses.duplicate()
 	gained["strength"] = gained.get("strength", 0.0) + (current_level - 1) * base_data.strength_gain

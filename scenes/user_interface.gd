@@ -216,7 +216,7 @@ func _update_all_stats() -> void:
 	current_xp.text = "current xp: " + str(int(_player_stats.current_xp))
 	required_xp.text = "required xp: " + str(int(_player_stats.get_required_xp()))
 	xp_multiplier.text = "xp multiplier: %.2f" % _player_stats.get_total_xp_multiplier()
-	attack_damage.text = "attack damage: " + str(int(_player_stats.get_total_attack_damage()))
+	attack_damage.text = "attack damage: " + str(round(_player_stats.get_total_attack_damage()))
 	magic_damage.text = "magic damage: " + str(int(_player_stats.get_total_magic_damage()))
 	attack_speed.text = "attack speed: %.2f" % _player_stats.get_total_attack_speed()
 	armor_penetration.text = "armor penetration: " + str(int(_player_stats.get_total_armor_penetration()))

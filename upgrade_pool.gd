@@ -2,23 +2,28 @@ class_name UpgradePool
 extends RefCounted
 
 const RARITIES := [
-	{ "name": "Common", "weight": 60, "multiplier": 1.0, "color": Color.WHITE },
-	{ "name": "Rare", "weight": 28, "multiplier": 1.8, "color": Color.DODGER_BLUE },
-	{ "name": "Epic", "weight": 10, "multiplier": 3.0, "color": Color.MEDIUM_PURPLE },
-	{ "name": "Legendary", "weight": 2, "multiplier": 5.0, "color": Color.GOLD },
+	{ "name": "Common", "weight": 74, "multiplier": 1.0, "color": Color.WHITE },
+	{ "name": "Rare", "weight": 20, "multiplier": 1.5, "color": Color.DODGER_BLUE },
+	{ "name": "Epic", "weight": 5, "multiplier": 2.25, "color": Color.MEDIUM_PURPLE },
+	{ "name": "Legendary", "weight": 1, "multiplier": 3.0, "color": Color.GOLD },
 ]
 const UPGRADE_POOL := [
-	{ "stat": "strength", "title": "Strength", "base_value": 4.0, "is_float": false },
-	{ "stat": "intellect", "title": "Intellect", "base_value": 4.0, "is_float": false },
-	{ "stat": "agility", "title": "Agility", "base_value": 4.0, "is_float": false },
-	{ "stat": "max_health", "title": "Max Health", "base_value": 25.0, "is_float": false },
+	{ "stat": "strength", "title": "Strength", "base_value": 2.0, "is_float": false },
+	{ "stat": "intellect", "title": "Intellect", "base_value": 2.0, "is_float": false },
+	{ "stat": "agility", "title": "Agility", "base_value": 2.0, "is_float": false },
+	{ "stat": "max_health", "title": "Max Health", "base_value": 20.0, "is_float": false },
 	{ "stat": "armor", "title": "Armor", "base_value": 3.0, "is_float": false },
 	{ "stat": "resistance", "title": "Resistance", "base_value": 3.0, "is_float": false },
-	{ "stat": "attack_damage", "title": "Attack Damage", "base_value": 5.0, "is_float": false },
-	{ "stat": "magic_damage", "title": "Magic Damage", "base_value": 5.0, "is_float": false },
-	{ "stat": "attack_speed", "title": "Attack Speed", "base_value": 0.10, "is_float": true },
-	{ "stat": "movement_speed", "title": "Movement Speed", "base_value": 15.0, "is_float": false },
-	{ "stat": "crit_chance", "title": "Crit Chance", "base_value": 0.03, "is_float": true },
+	{ "stat": "attack_damage", "title": "Attack Damage", "base_value": 3.0, "is_float": false },
+	{ "stat": "magic_damage", "title": "Magic Damage", "base_value": 3.0, "is_float": false },
+	{ "stat": "attack_speed", "title": "Attack Speed", "base_value": 0.08, "is_float": true },
+	{ "stat": "movement_speed", "title": "Movement Speed", "base_value": 2.0, "is_float": false },
+	{ "stat": "crit_chance", "title": "Crit Chance", "base_value": 0.02, "is_float": true },
+	{ "stat": "physical_crit_multiplier", "title": "Physical Crit Multiplier", "base_value": 0.05, "is_float": true },
+	{ "stat": "magic_crit_multiplier", "title": "Magic Crit Multiplier", "base_value": 0.07, "is_float": true },
+	{ "stat": "armor_penetration", "title": "Armor Penetration", "base_value": 4.0, "is_float": false },
+	{ "stat": "resistance_penetration", "title": "Resistance Penetration", "base_value": 4.0, "is_float": false },
+	
 	#{ "stat": "life_steal", "title": "Life Steal", "base_value": 2.0, "is_float": false },
 ]
 static func roll_three_upgrades(excluded_stats: Array[String] = []) -> Array[Dictionary]:
