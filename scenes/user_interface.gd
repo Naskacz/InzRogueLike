@@ -34,6 +34,7 @@ extends CanvasLayer
 @onready var movement_speed_value: Label = %MovementSpeedValue
 @onready var attack_speed_value: Label = %AttackSpeedValue
 
+@onready var death_counter_label: Label = %DeathCounter
 var _player_stats: Node = null
 var _player_health: Node = null
 var _is_dead: bool = false
@@ -86,6 +87,7 @@ func bind_player(player: Node) -> void:
 			_player_stats.leveled_up.connect(_on_player_leveled_up)
 		_update_stats_display()
 		_update_all_stats()
+		_update_death_counter(MetaProgression.death_counter)
 func _on_player_leveled_up(_new_level: int) -> void:
 	if _is_dead:
 		return
@@ -158,6 +160,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			full_stats_panel.visible = true
 		elif event.is_action_released("toggle_stats"):
 			full_stats_panel.visible = false
+			
 func _toggle_pause() -> void:
 	var new_pause_state := not get_tree().paused
 	get_tree().paused = new_pause_state
@@ -167,11 +170,16 @@ func _toggle_pause() -> void:
 		
 func _on_player_died() -> void:
 	_is_dead = true
+	MetaProgression.register_death()
+	_update_death_counter(MetaProgression.death_counter)
 	full_stats_panel.visible = false
 	pause_menu.visible = false
 	death_screen.visible = true
 	level_up_screen.visible = false
 	get_tree().paused = true
+	
+func _update_death_counter(value: int) -> void:
+	death_counter_label.text = "deaths: " + str(value)
 	
 func _on_restart_pressed() -> void:
 	get_tree().paused = false

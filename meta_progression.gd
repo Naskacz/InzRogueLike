@@ -22,6 +22,8 @@ var permanent_bonuses: Dictionary = {
 
 const RETENTION_RATE: float = 0.5 # 50% zachowywanych statystyk
 
+var death_counter: int = 0
+
 func bank_run_stats(run_gained_stats: Dictionary) -> void:
 	for stat_name in run_gained_stats.keys():
 		if permanent_bonuses.has(stat_name):
@@ -35,3 +37,6 @@ func get_bonus(stat_name: String) -> float:
 func reset_all() -> void:
 	for key in permanent_bonuses.keys():
 		permanent_bonuses[key] = 0.0
+
+func register_death() -> void:
+	death_counter+=1
