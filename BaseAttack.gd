@@ -32,6 +32,8 @@ func _on_area_entered(area: Area2D) -> void:
 		hit_targets.append(body)
 		var result = CombatFormulas.calculate_damage(attacker_stats, target_stats, damage_category)
 		health.take_damage(result.amount, result.is_crit)
+		if body.has_method("apply_stun"):
+			body.apply_stun(0.2)
 		if speed > 0:
 			queue_free()
 

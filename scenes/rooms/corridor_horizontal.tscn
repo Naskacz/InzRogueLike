@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_d6gib"]
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
-[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/BasicGoblin.tscn" id="2_nrwie"]
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_nrwie"]
+[ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_f36v6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tbw6i"]
 size = Vector2(1, 100)
@@ -13,7 +14,7 @@ size = Vector2(640, 100)
 [node name="CorridorHorizontal" type="Node2D" unique_id=1351567787]
 scale = Vector2(2, 2)
 script = ExtResource("1_d6gib")
-enemy_scene = ExtResource("2_nrwie")
+enemy_scenes = Array[PackedScene]([ExtResource("2_nrwie"), ExtResource("3_f36v6")])
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1610268368]
 color = Color(0.07, 0.05, 0.04, 1)

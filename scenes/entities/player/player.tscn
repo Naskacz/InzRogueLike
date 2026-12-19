@@ -21,6 +21,9 @@ font_color = Color(1, 0, 0, 1)
 outline_size = 6
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wdj2"]
+size = Vector2(46, 58)
+
 [node name="Player" type="CharacterBody2D" unique_id=1012443771 groups=["Player"]]
 z_index = 2
 collision_mask = 7
@@ -67,6 +70,12 @@ vertical_alignment = 1
 [node name="DamageTimer" type="Timer" parent="DamageTaken" unique_id=38492270]
 unique_name_in_owner = true
 one_shot = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2048588474]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1231296924]
+shape = SubResource("RectangleShape2D_8wdj2")
 
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
 [connection signal="timeout" from="DamageTaken/DamageTimer" to="HealthComponent" method="_on_damage_timer_timeout"]

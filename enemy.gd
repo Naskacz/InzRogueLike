@@ -1,11 +1,16 @@
 extends CharacterBody2D
-
+class_name BaseEnemy
 
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var stats_manager = $StatsManager
 @export var xp_reward: float = 100.0
-var damage_category = Enums.DamageCategory.PHYSICAL
+@export var damage_category = Enums.DamageCategory.PHYSICAL
+@export var is_ranged: bool = false
+@export var attack_range: float = 250.0
+@export var attack_scene: PackedScene
+var stun_timer: float = 0.0
+
 var player
 var _player_in_contact: Node2D = null
 var damage_cooldown = 0
@@ -24,9 +29,25 @@ func _physics_process(_delta: float) -> void:
 	if not is_instance_valid(player):
 		player = get_tree().get_first_node_in_group("Player")
 		return
-	# Nawigacja
+	if damage_cooldown > 0.0:
+		damage_cooldown -= _delta
+	var dist_to_player = global_position.distance_to(player.global_position)
+	if is_ranged and dist_to_player <= attack_range:
+		velocity = Vector2.ZERO
+		_update_animation()
+		if damage_cooldown <= 0.0:
+			_attack()
+			var attack_speed = stats_manager.get_total_attack_speed()
+			damage_cooldown = 1.0 / float(attack_speed)
+		return
+	if stun_timer > 0.0:
+		stun_timer -= _delta
+		velocity = Vector2.ZERO
+		move_and_slide()
+		_update_animation()
+		return
 	nav_agent.target_position = player.global_position
-	var direction: Vector2
+	var direction: Vector2 = Vector2.ZERO
 	var next_pos: Vector2 = nav_agent.get_next_path_position()
 	if not nav_agent.is_navigation_finished() and next_pos.distance_to(global_position) > 2.0:
 		direction = global_position.direction_to(next_pos)
@@ -41,18 +62,26 @@ func _physics_process(_delta: float) -> void:
 		velocity = slide_dir * speed
 		move_and_slide()
 	_update_animation()
-	# Zadawanie obrażeń
-	if damage_cooldown > 0.0:
-		damage_cooldown -= _delta
-	if is_instance_valid(_player_in_contact) and damage_cooldown <=0:
+	
+	if is_instance_valid(_player_in_contact) and damage_cooldown <= 0.0:
 		_deal_contact_damage(_player_in_contact)
 		var attack_speed = stats_manager.get_total_attack_speed()
-		damage_cooldown = 1/float(attack_speed)
-	
+		damage_cooldown = 1.0 / float(attack_speed)
+func apply_stun(duration: float=0.5) -> void:
+	stun_timer = duration
 func _on_contact_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		_player_in_contact = body
-
+func _attack() -> void:
+	if not attack_scene:
+		return
+	var attack = attack_scene.instantiate()
+	attack.global_position = global_position
+	attack.direction = global_position.direction_to(player.global_position)
+	attack.attacker_stats = stats_manager
+	attack.damage_category = damage_category
+	get_tree().current_scene.add_child(attack)
+	
 func _on_contact_body_exited(body: Node2D) -> void:
 	if body == _player_in_contact:
 		_player_in_contact = null
