@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cd4bc4k54n7cc"]
+
+[ext_resource type="Script" uid="uid://ep2b6751j3dm" path="res://game/character_selection.gd" id="1_f1rne"]
+[ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://characters/warrior.tres" id="2_tn84u"]
+[ext_resource type="Resource" uid="uid://cxwoh5b5yhqd3" path="res://characters/mage.tres" id="3_c10lg"]
+[ext_resource type="Resource" uid="uid://c6hj0wx0f4mdo" path="res://characters/hunter.tres" id="4_cq8is"]
+
+[node name="CharacterSelection" type="Control" unique_id=310516477]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f1rne")
+warrior_stats = ExtResource("2_tn84u")
+mage_stats = ExtResource("3_c10lg")
+hunter_stats = ExtResource("4_cq8is")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1220221531]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -50.5
+offset_right = 34.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="WarriorRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1921075116]
+layout_mode = 2
+
+[node name="WarriorButton" type="Button" parent="VBoxContainer/WarriorRow" unique_id=2059009177]
+layout_mode = 2
+text = "Warrior"
+
+[node name="ResetWarriorButton" type="Button" parent="VBoxContainer/WarriorRow" unique_id=1288641598]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+
+[node name="MageRow" type="HBoxContainer" parent="VBoxContainer" unique_id=602359114]
+layout_mode = 2
+
+[node name="MageButton" type="Button" parent="VBoxContainer/MageRow" unique_id=50134697]
+layout_mode = 2
+text = "Mage"
+
+[node name="ResetMageButton" type="Button" parent="VBoxContainer/MageRow" unique_id=504435549]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+
+[node name="HunterRow" type="HBoxContainer" parent="VBoxContainer" unique_id=1980069125]
+layout_mode = 2
+
+[node name="HunterButton" type="Button" parent="VBoxContainer/HunterRow" unique_id=2075066720]
+layout_mode = 2
+text = "Hunter"
+
+[node name="ResetHunterButton" type="Button" parent="VBoxContainer/HunterRow" unique_id=859219465]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Reset"
+
+[connection signal="pressed" from="VBoxContainer/WarriorRow/WarriorButton" to="." method="_on_warrior_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/MageRow/MageButton" to="." method="_on_mage_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HunterRow/HunterButton" to="." method="_on_hunter_button_pressed"]

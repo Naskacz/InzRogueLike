@@ -50,7 +50,8 @@ func _ready() -> void:
 	%ResumeButton.pressed.connect(_toggle_pause)
 	%PauseRestartButton.pressed.connect(_on_restart_pressed)
 	%PauseQuitButton.pressed.connect(_on_quit_pressed)
-
+	%PauseMainMenuButton.pressed.connect(_on_main_menu_pressed)
+	%MainMenuButton.pressed.connect(_on_main_menu_pressed)
 	for i in range(card_buttons.size()):
 		card_buttons[i].pressed.connect(_on_card_pressed.bind(i))
 		
@@ -88,7 +89,7 @@ func bind_player(player: Node) -> void:
 			_player_stats.leveled_up.connect(_on_player_leveled_up)
 		_update_stats_display()
 		_update_all_stats()
-		_update_death_counter(MetaProgression.death_counter)
+		_update_death_counter(MetaProgression.get_deaths())
 func _on_player_leveled_up(_new_level: int) -> void:
 	if _is_dead:
 		return
@@ -155,13 +156,18 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause_game") and not _is_dead:
 		_toggle_pause()
 		get_viewport().set_input_as_handled()
-	if not _is_dead and not get_tree().paused:
-		if event.is_action_pressed("toggle_stats"):
-			_update_all_stats()
-			full_stats_panel.visible = true
-		elif event.is_action_released("toggle_stats"):
-			full_stats_panel.visible = false
-			
+
+func _input(event: InputEvent) -> void:
+	if _is_dead:
+		return
+	if event.is_action_pressed("toggle_stats"):
+		full_stats_panel.visible = true
+		_update_stats_display()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_released("toggle_stats"):
+		full_stats_panel.visible = false
+		get_viewport().set_input_as_handled()
+
 func _toggle_pause() -> void:
 	var new_pause_state := not get_tree().paused
 	get_tree().paused = new_pause_state
@@ -172,7 +178,7 @@ func _toggle_pause() -> void:
 func _on_player_died() -> void:
 	_is_dead = true
 	MetaProgression.register_death()
-	_update_death_counter(MetaProgression.death_counter)
+	_update_death_counter(MetaProgression.get_deaths())
 	full_stats_panel.visible = false
 	pause_menu.visible = false
 	death_screen.visible = true
@@ -185,6 +191,10 @@ func _update_death_counter(value: int) -> void:
 func _on_restart_pressed() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+	
+func _on_main_menu_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/character_selection.tscn")
 	
 func _on_quit_pressed() -> void:
 	get_tree().quit()

@@ -59,7 +59,7 @@ func attack():
 	var direction = (get_global_mouse_position() - global_position).normalized()
 	var offset = 40 
 	
-	attack_instance.attacker_stats = self.stats_manager
+	attack_instance.setup(self, $StatsManager)
 
 	if attack_instance.speed <= 0:
 		add_child(attack_instance) 

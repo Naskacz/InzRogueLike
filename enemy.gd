@@ -78,7 +78,7 @@ func _attack() -> void:
 	var attack = attack_scene.instantiate()
 	attack.global_position = global_position
 	attack.direction = global_position.direction_to(player.global_position)
-	attack.attacker_stats = stats_manager
+	attack.setup(self, $StatsManager)
 	attack.damage_category = damage_category
 	get_tree().current_scene.add_child(attack)
 	

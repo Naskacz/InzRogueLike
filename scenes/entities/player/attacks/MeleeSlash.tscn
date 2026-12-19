@@ -59,6 +59,7 @@ scale = Vector2(4, 4)
 collision_layer = 0
 collision_mask = 7
 script = ExtResource("1_nejky")
+stun_duration = 0.3
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=609493658]
 position = Vector2(7.25, 0)

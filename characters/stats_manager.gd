@@ -106,9 +106,10 @@ func get_run_gained_stats() -> Dictionary:
 	
 func _apply_meta_progression() -> void:
 	meta_bonuses.clear()
-	if Engine.has_singleton("MetaProgression") or get_node_or_null("/root/MetaProgression"):
-		for stat_name in MetaProgression.permanent_bonuses.keys():
-			meta_bonuses[stat_name] = MetaProgression.get_bonus(stat_name)
+	if get_node_or_null("/root/MetaProgression"):
+		var class_bonuses: Dictionary = MetaProgression.get_bonuses_for()
+		for stat_name in class_bonuses.keys():
+			meta_bonuses[stat_name] = float(class_bonuses[stat_name])
 	stats_changed.emit()
 
 func get_meta_bonus(stat_name: String) -> float:

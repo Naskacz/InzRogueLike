@@ -24,6 +24,7 @@ animations = [{
 collision_layer = 0
 script = ExtResource("1_squ3f")
 speed = 700.0
+damage_category = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779281520]
 shape = SubResource("CircleShape2D_431c6")
