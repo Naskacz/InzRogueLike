@@ -85,7 +85,3 @@ func _on_died() -> void:
 
 func _on_stats_manager_stats_changed() -> void:
 	pass # Replace with function body.
-
-
-func _on_health_component_died() -> void:
-	pass # Replace with function body.

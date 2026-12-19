@@ -1,78 +1,78 @@
 [gd_scene format=3 uid="uid://r7bwl4xlp7vi"]
 
-[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="1_4gyqm"]
-[ext_resource type="Script" uid="uid://be28020yj2tnn" path="res://enemy.gd" id="1_qi2p4"]
-[ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://health_component.gd" id="2_qi2p4"]
-[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/goblin_stats.tres" id="3_iifgy"]
-[ext_resource type="Texture2D" uid="uid://dmnvx5sst871r" path="res://assets/basic_goblin.png" id="5_c4w8v"]
-[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="5_xwavj"]
+[ext_resource type="Script" uid="uid://be28020yj2tnn" path="res://enemy.gd" id="1_q3lbq"]
+[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="2_nrksm"]
+[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/basic_goblin_stats.tres" id="3_kdkdh"]
+[ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://health_component.gd" id="4_k2i8l"]
+[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="5_jl82r"]
+[ext_resource type="Texture2D" uid="uid://dmnvx5sst871r" path="res://assets/basic_goblin.png" id="6_mftu7"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xwavj"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_nenq2"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md484"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ipns3"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(32, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8qclf"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(48, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_w8i8w"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(0, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_otmr2"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(16, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wtq4b"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(32, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_j0cyh"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(48, 32, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g0wcc"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(0, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_s1ycm"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(16, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_shcg2"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(32, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_ile5s"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(48, 48, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1x4g4"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(0, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2pwtc"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(16, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_rogs8"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(32, 16, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wrm80"]
-atlas = ExtResource("5_c4w8v")
+atlas = ExtResource("6_mftu7")
 region = Rect2(48, 16, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_8wdj2"]
@@ -160,26 +160,31 @@ size = Vector2(56, 64)
 [sub_resource type="CircleShape2D" id="CircleShape2D_c2nmx"]
 radius = 22.022715
 
+[sub_resource type="LabelSettings" id="LabelSettings_lvxji"]
+font_color = Color(1, 0, 0, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Enemy" type="CharacterBody2D" unique_id=1083758721]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
-script = ExtResource("1_qi2p4")
+script = ExtResource("1_q3lbq")
 
 [node name="StatsManager" type="Node" parent="." unique_id=1973981573]
-script = ExtResource("1_4gyqm")
-base_data = ExtResource("3_iifgy")
+script = ExtResource("2_nrksm")
+base_data = ExtResource("3_kdkdh")
 metadata/_custom_type_script = "uid://dd3icv2mxvcvq"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=291215339]
-script = ExtResource("2_qi2p4")
+script = ExtResource("4_k2i8l")
 
 [node name="HealthBar" type="ProgressBar" parent="." unique_id=1097515723 node_paths=PackedStringArray("health_component")]
 offset_left = -25.0
 offset_top = -50.0
 offset_right = 25.0
 offset_bottom = -23.0
-script = ExtResource("5_xwavj")
+script = ExtResource("5_jl82r")
 health_component = NodePath("../HealthComponent")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1196263831]
@@ -198,3 +203,26 @@ shape = SubResource("RectangleShape2D_lpn6h")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1191728134]
 shape = SubResource("CircleShape2D_c2nmx")
+
+[node name="DamageTaken" type="Label" parent="." unique_id=257037428]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_lvxji")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageTimer" type="Timer" parent="DamageTaken" unique_id=944685879]
+unique_name_in_owner = true
+one_shot = true
+
+[connection signal="timeout" from="DamageTaken/DamageTimer" to="HealthComponent" method="_on_damage_timer_timeout"]

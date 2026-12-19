@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_euq1g"]
-[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/enemy.tscn" id="2_873m0"]
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/BasicGoblin.tscn" id="2_873m0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d31e2"]
 size = Vector2(1, 100)

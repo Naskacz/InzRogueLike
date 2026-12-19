@@ -3,6 +3,7 @@ extends CanvasLayer
 @onready var health_bar: ProgressBar = %HealthBar
 @onready var health_label: Label = %HealthLabel
 @onready var full_stats_panel: Control = %FullStats
+@onready var xp_bar: ProgressBar = %XPBar
 
 @onready var death_screen: Control = %DeathScreen
 @onready var pause_menu: Control = %PauseMenu
@@ -196,6 +197,9 @@ func _on_health_changed(current: float, max_hp: float) -> void:
 func _update_stats_display() -> void:
 	if not is_instance_valid(_player_stats):
 		return
+	if is_instance_valid(xp_bar):
+		xp_bar.max_value = _player_stats.get_required_xp()
+		xp_bar.value = _player_stats.current_xp
 	attack_damage_value.text = str(int(_player_stats.get_total_attack_damage())) + "|" + str(int(_player_stats.get_total_magic_damage()))
 	defense_value.text = str(int(_player_stats.get_total_armor())) + "|" + str(int(_player_stats.get_total_resistance()))
 	movement_speed_value.text = str(int(_player_stats.get_total_movement_speed()))

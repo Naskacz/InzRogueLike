@@ -31,7 +31,7 @@ func _on_area_entered(area: Area2D) -> void:
 	if body not in hit_targets and health and target_stats:
 		hit_targets.append(body)
 		var result = CombatFormulas.calculate_damage(attacker_stats, target_stats, damage_category)
-		health.take_damage(result.amount)
+		health.take_damage(result.amount, result.is_crit)
 		if speed > 0:
 			queue_free()
 

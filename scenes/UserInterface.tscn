@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d1rrvnfneoen6" path="res://scenes/user_interface.gd" id="1_6oa2v"]
 [ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="1_7sn1e"]
+[ext_resource type="Script" uid="uid://b7q2npacq078u" path="res://scenes/xp_bar.gd" id="3_1at3q"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8wdj2"]
 
@@ -70,6 +71,7 @@ label_settings = SubResource("LabelSettings_8wdj2")
 [node name="XPBar" type="ProgressBar" parent="HUD/VBoxContainer" unique_id=7351849]
 unique_name_in_owner = true
 layout_mode = 2
+script = ExtResource("3_1at3q")
 
 [node name="DeathScreen" type="ColorRect" parent="." unique_id=308715000]
 unique_name_in_owner = true

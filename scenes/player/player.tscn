@@ -16,6 +16,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
 size = Vector2(46, 58)
 
+[sub_resource type="LabelSettings" id="LabelSettings_lvxji"]
+font_color = Color(1, 0, 0, 1)
+outline_size = 6
+outline_color = Color(0, 0, 0, 1)
+
 [node name="Player" type="CharacterBody2D" unique_id=1012443771 groups=["Player"]]
 z_index = 2
 collision_mask = 7
@@ -42,5 +47,26 @@ metadata/_custom_type_script = "uid://da5nhxyfjp0d"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=389069567]
 
+[node name="DamageTaken" type="Label" parent="." unique_id=738927850]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+label_settings = SubResource("LabelSettings_lvxji")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DamageTimer" type="Timer" parent="DamageTaken" unique_id=38492270]
+unique_name_in_owner = true
+one_shot = true
+
 [connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
-[connection signal="health_changed" from="HealthComponent" to="HealthComponent" method="_on_health_changed"]
+[connection signal="timeout" from="DamageTaken/DamageTimer" to="HealthComponent" method="_on_damage_timer_timeout"]
