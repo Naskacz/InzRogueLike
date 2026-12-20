@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://be28020yj2tnn" path="res://enemy.gd" id="1_q3lbq"]
 [ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="2_nrksm"]
-[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/basic_goblin_stats.tres" id="3_kdkdh"]
+[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/basic_goblin.tres" id="3_kdkdh"]
 [ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://health_component.gd" id="4_k2i8l"]
 [ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="5_jl82r"]
 [ext_resource type="Texture2D" uid="uid://dmnvx5sst871r" path="res://assets/basic_goblin.png" id="6_mftu7"]

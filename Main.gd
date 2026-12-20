@@ -4,11 +4,10 @@ extends Node2D
 @export var boss_room_scenes: Array[PackedScene]
 @export var room_scenes: Array[PackedScene]
 @export var player_scene: PackedScene
-@export var number_of_rooms: int = 10
+@export var number_of_rooms: int = 5
 @export var room_size: Vector2 = Vector2(640, 360)*2
 @export var max_layout_attempts: int = 200
 @onready var nav_region: NavigationRegion2D = $NavigationRegion2D
-
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const DOOR_NAMES = {
 	Vector2i.UP: "DoorUp",
@@ -20,6 +19,9 @@ const DOOR_NAMES = {
 var game_ready: bool = false
 var room_registry: Dictionary = {}
 var room_instances: Dictionary = {}
+var current_floor: int = 0
+var max_floors: int = 3
+var player: Node2D = null
 
 func _ready() -> void:
 	analyze_room_scenes()
@@ -44,7 +46,6 @@ func analyze_room_scenes() -> void:
 		instance.free()
 
 # Zwraca tylko te sceny, których drzwi dokładnie zgadzają się z sąsiadami w danej komórce.
-# Brak drzwi tam, gdzie jest sąsiad, i drzwi tam, gdzie go nie ma, są odrzucane.
 func get_matching_scenes(candidates: Array[PackedScene], grid_pos: Vector2i) -> Array[PackedScene]:
 	var result: Array[PackedScene] = []
 	for scene in candidates:
@@ -137,6 +138,12 @@ func assign_scenes(cells: Array[Vector2i]) -> Array:
 	return assignment
 
 func spawn_dungeon(assignment: Array) -> void:
+	game_ready = false
+	var start_center := room_size / 2
+	if not is_instance_valid(player):
+		player = get_tree().get_first_node_in_group("Player")
+	if is_instance_valid(player):
+		player.global_position = start_center
 	var min_grid := Vector2i.ZERO
 	var max_grid := Vector2i.ZERO
 	for entry in assignment:
@@ -150,20 +157,16 @@ func spawn_dungeon(assignment: Array) -> void:
 		room.position = Vector2(pos.x * room_size.x, pos.y * room_size.y)
 		room.name = entry["label"] + "_" + str(pos.x) + "_" + str(pos.y)
 		nav_region.add_child(room)
-		
 	await get_tree().physics_frame
 	if nav_region:
-		_bake_dungeon_navigation(min_grid, max_grid)	
-	if player_scene != null:
-		var player = player_scene.instantiate()
-		var start_center := room_size / 2
-		player.position = start_center
+		_bake_dungeon_navigation(min_grid, max_grid)
+	if not is_instance_valid(player) and player_scene != null:
+		player = player_scene.instantiate()
+		player.global_position = start_center
 		add_child(player)
-
-		var camera = $Camera2D
-		if camera:
-			camera.global_position = start_center
-
+	var camera = $Camera2D
+	if camera:
+		camera.global_position = start_center
 	game_ready = true
 
 func _bake_dungeon_navigation(min_grid: Vector2i, max_grid: Vector2i) -> void:
@@ -195,3 +198,25 @@ func generate_dungeon() -> void:
 			spawn_dungeon(assignment)
 			return
 	push_error("Nie udało się wygenerować układu bez drzwi prowadzących w ścianę lub poza mapę.")
+	
+func advance_to_next_floor() -> void:
+	if current_floor >= max_floors:
+		_on_dungeon_completed()
+		return
+
+	current_floor += 1
+	_clear_current_floor()
+	await get_tree().process_frame
+	generate_dungeon()
+
+func _clear_current_floor() -> void:
+	game_ready = false
+	for child in nav_region.get_children():
+		child.queue_free()
+
+	var enemies_container = get_node_or_null("Enemies")
+	if enemies_container:
+		for child in enemies_container.get_children():
+			child.queue_free()
+func _on_dungeon_completed() -> void:
+	return

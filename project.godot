@@ -41,6 +41,8 @@ enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 Player=""
 UserInterface=""
+EnemiesContainer=""
+DungeonGenerator=""
 
 [input]
 

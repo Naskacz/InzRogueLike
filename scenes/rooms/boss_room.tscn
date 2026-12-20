@@ -4,17 +4,25 @@
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_hkx70"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_cirqo"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_u6evn"]
+[ext_resource type="PackedScene" uid="uid://dk5w2wp8ownam" path="res://scenes/entities/mobs/KingGoblin.tscn" id="4_xe2u0"]
+[ext_resource type="PackedScene" uid="uid://b4s67gotvpw6c" path="res://scenes/Portal.tscn" id="5_bm5hw"]
+[ext_resource type="Script" uid="uid://s5ycapd0xv44" path="res://scenes/rooms/block_door.gd" id="5_gfdek"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rmaf1"]
 size = Vector2(100, 1)
 
 [sub_resource type="RectangleShape2D" id="RoomShape"]
-size = Vector2(500, 340)
+size = Vector2(500, 300)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8wdj2"]
+size = Vector2(100, 6)
 
 [node name="BossRoom" type="Node2D" unique_id=596641444]
 scale = Vector2(2, 2)
 script = ExtResource("1_hkx70")
 enemy_scenes = Array[PackedScene]([ExtResource("2_cirqo"), ExtResource("3_u6evn")])
+boss_scene = ExtResource("4_xe2u0")
+portal_scene = ExtResource("5_bm5hw")
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1830915291]
 color = Color(0, 0, 0, 1)
@@ -94,5 +102,17 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1178846900]
-position = Vector2(320, 190)
+position = Vector2(320, 170)
 shape = SubResource("RoomShape")
+
+[node name="BossDoor" type="StaticBody2D" parent="." unique_id=751424154]
+position = Vector2(320, 364)
+script = ExtResource("5_gfdek")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossDoor" unique_id=1615982155]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_8wdj2")
+
+[node name="Polygon2D" type="Polygon2D" parent="BossDoor" unique_id=1433521977]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-50, -4, 50, -4, 50, 2, -50, 2)

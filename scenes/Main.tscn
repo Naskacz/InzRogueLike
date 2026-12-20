@@ -32,7 +32,7 @@ parsed_geometry_type = 1
 parsed_collision_mask = 1
 agent_radius = 30.0
 
-[node name="Main" type="Node2D" unique_id=1938521491]
+[node name="Main" type="Node2D" unique_id=1938521491 groups=["DungeonGenerator"]]
 script = ExtResource("1_r0du0")
 starting_room_scene = ExtResource("2_cm0pq")
 boss_room_scenes = Array[PackedScene]([ExtResource("3_vcsgt"), ExtResource("3_lhr70"), ExtResource("5_yxlcp"), ExtResource("6_ebg2g")])
@@ -49,3 +49,5 @@ tile_set = SubResource("TileSet_c2nmx")
 navigation_polygon = SubResource("NavigationPolygon_8wdj2")
 
 [node name="UserInterface" parent="." unique_id=2021771800 instance=ExtResource("23_ebg2g")]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=71068701 groups=["EnemiesContainer"]]

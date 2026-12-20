@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_0yeiy"]
 [ext_resource type="Texture2D" uid="uid://b5mu5iothxbvv" path="res://assets/wizard_goblin.png" id="2_1cwvl"]
 [ext_resource type="PackedScene" uid="uid://dyqdsnkrtqpo3" path="res://scenes/entities/mobs/attacks/FireBall.tscn" id="2_53mcq"]
-[ext_resource type="Resource" uid="uid://bm8q3gtrvklea" path="res://characters/wizard_goblin_stats.tres" id="3_cx8di"]
+[ext_resource type="Resource" uid="uid://bm8q3gtrvklea" path="res://characters/wizard_goblin.tres" id="3_cx8di"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1swkh"]
 atlas = ExtResource("2_1cwvl")
@@ -153,7 +153,6 @@ animations = [{
 }]
 
 [node name="WizardGoblin" unique_id=1083758721 instance=ExtResource("1_0yeiy")]
-xp_reward = 25.0
 damage_category = 1
 is_ranged = true
 attack_scene = ExtResource("2_53mcq")
