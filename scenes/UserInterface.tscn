@@ -300,7 +300,15 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="DeathCounter" type="Label" parent="." unique_id=1731082737]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=661927540]
 offset_right = 40.0
-offset_bottom = 23.0
+offset_bottom = 50.0
+
+[node name="DeathCounter" type="Label" parent="VBoxContainer" unique_id=1731082737]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = 3
+
+[node name="DungeonLevel" type="Label" parent="VBoxContainer" unique_id=1803458375]
+unique_name_in_owner = true
+layout_mode = 2

@@ -5,14 +5,14 @@ enum State { CHASE, TELEGRAPH, ATTACK, COOLDOWN }
 enum AttackType { CHARGE, PROJECTILE_FAN, AOE_BURST }
 
 @export_group("Boss Settings")
-@export var charge_speed: float = 420.0
-@export var charge_duration: float = 0.45
-@export var telegraph_duration: float = 0.7
-@export var cooldown_duration: float = 1.2
-@export var aoe_radius: float = 220.0
-@export var aoe_damage_multiplier: float = 1.3
-@export var projectile_count: int = 3
-@export var projectile_spread_deg: float = 40.0
+@export var charge_speed: float = 550.0
+@export var charge_duration: float = 0.8
+@export var telegraph_duration: float = 0.9
+@export var cooldown_duration: float = 0.1
+@export var aoe_radius: float = 370.0
+@export var aoe_damage_multiplier: float = 1.4
+@export var projectile_count: int = 4
+@export var projectile_spread_deg: float = 30.0
 
 @export_group("Scenes & Nodes")
 @export var telegraph_line: Line2D
@@ -24,7 +24,7 @@ var _state_timer: float = 0.0
 var _attack_dir: Vector2 = Vector2.ZERO
 var _aoe_draw_progress: float = 0.0
 var _aoe_timer: float = 0.0
-
+var _aoe_target_pos: Vector2 = Vector2.ZERO
 
 signal died
 
@@ -104,6 +104,8 @@ func _start_next_attack() -> void:
 	_state_timer = telegraph_duration
 	velocity = Vector2.ZERO
 
+	if _current_attack == AttackType.AOE_BURST:
+		_aoe_target_pos = player.global_position
 	if _current_attack == AttackType.CHARGE and telegraph_line:
 		telegraph_line.clear_points()
 		telegraph_line.add_point(Vector2.ZERO)
@@ -171,7 +173,7 @@ func _do_aoe_burst() -> void:
 	queue_redraw()
 	if not is_instance_valid(player):
 		return
-	if global_position.distance_to(player.global_position) <= aoe_radius:
+	if _aoe_target_pos.distance_to(player.global_position) <= aoe_radius:
 		var health = player.get_node_or_null("HealthComponent")
 		var target_stats = player.get_node_or_null("StatsManager")
 		if health and target_stats:
@@ -183,11 +185,12 @@ func _on_died() -> void:
 	super._on_died()
 
 func _draw() -> void:
+	var local_pos:= to_local(_aoe_target_pos)
 	if _state == State.TELEGRAPH and _current_attack == AttackType.AOE_BURST:
-		draw_circle(Vector2.ZERO, aoe_radius, Color(1.0, 0.2, 0.2, 0.15))
-		draw_circle(Vector2.ZERO, aoe_radius * _aoe_draw_progress, Color(1.0, 0.2, 0.2, 0.3))
-		draw_arc(Vector2.ZERO, aoe_radius, 0.0, TAU, 48, Color(1.0, 0.2, 0.2, 0.9), 2.5)
+		draw_circle(local_pos, aoe_radius, Color(1.0, 0.2, 0.2, 0.15))
+		draw_circle(local_pos, aoe_radius * _aoe_draw_progress, Color(1.0, 0.2, 0.2, 0.3))
+		draw_arc(local_pos, aoe_radius, 0.0, TAU, 48, Color(1.0, 0.2, 0.2, 0.9), 2.5)
 	elif _aoe_timer > 0.0:
 		var alpha := _aoe_timer / 0.25
-		draw_circle(Vector2.ZERO, aoe_radius, Color(1.0, 0.5, 0.1, 0.45 * alpha))
-		draw_arc(Vector2.ZERO, aoe_radius, 0.0, TAU, 48, Color(1.0, 0.9, 0.3, alpha), 4.0)
+		draw_circle(local_pos, aoe_radius, Color(1.0, 0.5, 0.1, 0.45 * alpha))
+		draw_arc(local_pos, aoe_radius, 0.0, TAU, 48, Color(1.0, 0.9, 0.3, alpha), 4.0)

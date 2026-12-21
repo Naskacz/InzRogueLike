@@ -23,7 +23,8 @@ animations = [{
 [node name="FireBall" type="Area2D" unique_id=995173732]
 collision_layer = 0
 script = ExtResource("1_squ3f")
-speed = 700.0
+stun_duration = 0.0
+speed = 500.0
 damage_category = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779281520]

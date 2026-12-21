@@ -36,6 +36,8 @@ extends CanvasLayer
 @onready var attack_speed_value: Label = %AttackSpeedValue
 
 @onready var death_counter_label: Label = %DeathCounter
+@onready var dungeon_level_label: Label = %DungeonLevel
+
 var _player_stats: Node = null
 var _player_health: Node = null
 var _is_dead: bool = false
@@ -52,6 +54,8 @@ func _ready() -> void:
 	%PauseQuitButton.pressed.connect(_on_quit_pressed)
 	%PauseMainMenuButton.pressed.connect(_on_main_menu_pressed)
 	%MainMenuButton.pressed.connect(_on_main_menu_pressed)
+	
+	
 	for i in range(card_buttons.size()):
 		card_buttons[i].pressed.connect(_on_card_pressed.bind(i))
 		
@@ -59,7 +63,15 @@ func _ready() -> void:
 	var player = get_tree().get_first_node_in_group("Player")
 	if is_instance_valid(player):
 		bind_player(player)
-
+	var generator = get_tree().get_first_node_in_group("DungeonGenerator")
+	if generator:
+		if generator.has_signal("floor_changed"):
+			generator.floor_changed.connect(_on_floor_changed)
+		if "current_floor" in generator:
+			_on_floor_changed(generator.current_floor)
+			
+func _on_floor_changed(new_floor: int) -> void:
+	dungeon_level_label.text = "Floor: %d" % new_floor
 func _reset_ui_state() -> void:
 	_is_dead = false
 	_pending_level_ups = 0

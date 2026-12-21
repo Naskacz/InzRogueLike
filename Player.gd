@@ -33,7 +33,8 @@ func _physics_process(_delta):
 		velocity = Vector2.ZERO 
 	if _cooldown > 0.0:
 		_cooldown -= _delta
-
+	if Input.is_action_pressed("attack") and _cooldown <= 0.0:
+		attack()
 func _update_animation(dir: Vector2):
 	if dir.x > 0:
 		sprite.play("walk_right")
@@ -45,10 +46,6 @@ func _update_animation(dir: Vector2):
 		sprite.play("walk_down")
 	else:
 		sprite.play("idle")
-
-func _input(event):
-	if event.is_action_pressed("attack") and not event.is_echo() and _cooldown <=0.0: 
-		attack()
 
 func attack():
 	if stats_manager.base_data == null or stats_manager.base_data.attack_scene == null:

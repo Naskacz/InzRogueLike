@@ -9,6 +9,9 @@ extends Node2D
 @onready var boss_door: StaticBody2D = get_node_or_null("BossDoor")
 @onready var room_area: Area2D = $RoomArea
 
+@export var hp_scale_per_floor: float = 1
+@export var damage_defense_scale_per_floor: float = 1
+
 var _has_spawned: bool = false
 
 func _ready() -> void:
@@ -28,30 +31,29 @@ func _on_room_area_body_entered(body: Node2D) -> void:
 	_spawn_all_enemies()
 
 func _spawn_all_enemies() -> void:
+	var floor_num := _get_current_floor()
+	var container = get_tree().get_first_node_in_group("EnemiesContainer")
 	for marker in spawn_points.get_children():
-		
 		if marker is Marker2D:
 			var enemy = enemy_scenes.pick_random().instantiate()
-			var container = get_tree().get_first_node_in_group("EnemiesContainer")
 			if container:
 				container.add_child.call_deferred(enemy)
 			else:
 				get_tree().current_scene.add_child.call_deferred(enemy)
-			enemy.set_deferred("global_position", marker.global_position)		
+			enemy.set_deferred("global_position", marker.global_position)
+			call_deferred("_scale_enemy_for_floor", enemy, floor_num)
 	if boss_spawn and boss_scene:
-		var marker = boss_spawn
 		var boss = boss_scene.instantiate()
-		var container = get_tree().get_first_node_in_group("EnemiesContainer")
 		if container:
 			container.add_child.call_deferred(boss)
 		else:
 			get_tree().current_scene.add_child.call_deferred(boss)
-		boss.set_deferred("global_position", marker.global_position)
-		
+		boss.set_deferred("global_position", boss_spawn.global_position)
+		call_deferred("_scale_enemy_for_floor", boss, floor_num)
 		if boss_door:
 			boss_door.close_door()
-			if boss.has_signal("died"):
-				boss.died.connect(func():_on_boss_defeated(boss))
+		if boss.has_signal("died"):
+			boss.died.connect(func(): _on_boss_defeated(boss))
 func _on_boss_defeated(boss: Node2D) -> void:
 	if boss_door:
 		boss_door.open_door()
@@ -65,3 +67,33 @@ func _on_boss_defeated(boss: Node2D) -> void:
 	if generator and generator.has_method("advance_to_next_floor"):
 		portal.entered.connect(generator.advance_to_next_floor)
 	get_tree().current_scene.add_child.call_deferred(portal)
+	
+func _get_current_floor() -> int:
+	var generator = get_tree().get_first_node_in_group("DungeonGenerator")
+	if generator and "current_floor" in generator:
+		return generator.current_floor
+	return 1
+
+func _scale_enemy_for_floor(enemy: Node, floor_num: int) -> void:
+	if floor_num <= 1:
+		return
+
+	var hp_bonus_mult := (floor_num - 1) * hp_scale_per_floor
+	var dmg_def_bonus_mult := (floor_num - 1) * damage_defense_scale_per_floor
+
+	var stats: StatsManager = enemy.get_node_or_null("StatsManager")
+	if stats:
+		stats.add_run_bonus("attack_damage", stats.get_total_attack_damage() * dmg_def_bonus_mult)
+		stats.add_run_bonus("magic_damage", stats.get_total_magic_damage() * dmg_def_bonus_mult)
+		stats.add_run_bonus("armor", stats.get_total_armor() * dmg_def_bonus_mult)
+		stats.add_run_bonus("resistance", stats.get_total_resistance() * dmg_def_bonus_mult)
+		stats.add_run_bonus("max_health", stats.get_total_max_health() * hp_bonus_mult)
+
+	var health = enemy.get_node_or_null("HealthComponent")
+	if health and "max_health" in health:
+		if stats:
+			health.max_health = stats.get_total_max_health()
+		else:
+			health.max_health = int(round(health.max_health * (1.0 + hp_bonus_mult)))
+		if "current_health" in health:
+			health.current_health = health.max_health

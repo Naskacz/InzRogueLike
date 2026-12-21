@@ -19,13 +19,16 @@ const DOOR_NAMES = {
 var game_ready: bool = false
 var room_registry: Dictionary = {}
 var room_instances: Dictionary = {}
-var current_floor: int = 0
+var current_floor: int = 1
 var max_floors: int = 3
 var player: Node2D = null
+
+signal floor_changed(new_floor: int)
 
 func _ready() -> void:
 	analyze_room_scenes()
 	generate_dungeon()
+	floor_changed.emit(current_floor)
 
 # Zapisuje, w których kierunkach pokój ma drzwi (klucz: kierunek, wartość: bool).
 func analyze_room_scenes() -> void:
@@ -167,6 +170,7 @@ func spawn_dungeon(assignment: Array) -> void:
 	var camera = $Camera2D
 	if camera:
 		camera.global_position = start_center
+	await get_tree().create_timer(0.4).timeout
 	game_ready = true
 
 func _bake_dungeon_navigation(min_grid: Vector2i, max_grid: Vector2i) -> void:
@@ -203,8 +207,9 @@ func advance_to_next_floor() -> void:
 	if current_floor >= max_floors:
 		_on_dungeon_completed()
 		return
-
 	current_floor += 1
+	floor_changed.emit(current_floor)
+	print("[GEN] Przechodzę na piętro: ", current_floor)
 	_clear_current_floor()
 	await get_tree().process_frame
 	generate_dungeon()
