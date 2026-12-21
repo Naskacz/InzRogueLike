@@ -6,12 +6,16 @@
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_pok2w"]
 [ext_resource type="PackedScene" uid="uid://dk5w2wp8ownam" path="res://scenes/entities/mobs/KingGoblin.tscn" id="4_cupib"]
 [ext_resource type="PackedScene" uid="uid://b4s67gotvpw6c" path="res://scenes/Portal.tscn" id="5_etix6"]
+[ext_resource type="Script" uid="uid://s5ycapd0xv44" path="res://scenes/rooms/block_door.gd" id="7_idjw0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rmaf1"]
 size = Vector2(100, 1)
 
 [sub_resource type="RectangleShape2D" id="RoomShape"]
-size = Vector2(500, 340)
+size = Vector2(500, 303)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vgsm"]
+size = Vector2(100, 6)
 
 [node name="BossRoom" type="Node2D" unique_id=596641444]
 scale = Vector2(2, 2)
@@ -105,5 +109,17 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1178846900]
-position = Vector2(320, 170)
+position = Vector2(320, 188.5)
 shape = SubResource("RoomShape")
+
+[node name="BossDoor" type="StaticBody2D" parent="." unique_id=2015240930]
+position = Vector2(320, -2.5)
+script = ExtResource("7_idjw0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BossDoor" unique_id=830676317]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_1vgsm")
+
+[node name="Polygon2D" type="Polygon2D" parent="BossDoor" unique_id=2037865024]
+color = Color(0, 0, 0, 1)
+polygon = PackedVector2Array(-50, -4, 50, -4, 50, 2, -50, 2)
