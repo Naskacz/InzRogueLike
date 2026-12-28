@@ -22,7 +22,7 @@ func bank_run_stats(gained: Dictionary, class_id: String = current_class) -> voi
 	if not permanent_bonuses.has(class_id):
 		permanent_bonuses[class_id] = {}
 	for stat in gained:
-		permanent_bonuses[class_id][stat] = permanent_bonuses[class_id].get(stat, 0.0) + float(gained[stat])
+		permanent_bonuses[class_id][stat] = permanent_bonuses[class_id].get(stat, 0.0) + float(gained[stat]) * RETENTION_RATE
 	save_data()
 
 func save_data() -> void:

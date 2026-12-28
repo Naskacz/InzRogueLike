@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://chrant3ceucj1"]
+
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_gwjc2"]
+[ext_resource type="Script" uid="uid://boe7ed8tsbjsu" path="res://scripts/aoe_caster_enemy.gd" id="2_306rx"]
+[ext_resource type="Texture2D" uid="uid://dl0cnu6sc73bp" path="res://assets/golem_goblin.png" id="3_306rx"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45hki"]
+atlas = ExtResource("3_306rx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5name"]
+atlas = ExtResource("3_306rx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8whus"]
+atlas = ExtResource("3_306rx")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3f3id"]
+atlas = ExtResource("3_306rx")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fxgx1"]
+atlas = ExtResource("3_306rx")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wuokw"]
+atlas = ExtResource("3_306rx")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlbv2"]
+atlas = ExtResource("3_306rx")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hx0d0"]
+atlas = ExtResource("3_306rx")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmwj0"]
+atlas = ExtResource("3_306rx")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_emhqb"]
+atlas = ExtResource("3_306rx")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qk2vh"]
+atlas = ExtResource("3_306rx")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_blppy"]
+atlas = ExtResource("3_306rx")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o6pae"]
+atlas = ExtResource("3_306rx")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2elxq"]
+atlas = ExtResource("3_306rx")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crg76"]
+atlas = ExtResource("3_306rx")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bm2g3"]
+atlas = ExtResource("3_306rx")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_axa8a"]
+atlas = ExtResource("3_306rx")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t0qyl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45hki")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5name")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8whus")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3f3id")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fxgx1")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wuokw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xlbv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hx0d0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmwj0")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_emhqb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qk2vh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_blppy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o6pae")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2elxq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crg76")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bm2g3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_axa8a")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="GolemGoblin" unique_id=1083758721 instance=ExtResource("1_gwjc2")]
+script = ExtResource("2_306rx")
+lock_on_player = true
+attack_range = 340.0
+telegraph_duration = 0.85
+aoe_radius = 85.0
+aoe_damage_multiplier = 1.0
+aoe_color = Color(0.7, 0.25, 1, 1)
+puddle_scene = null
+xp_reward = 100.0
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
+sprite_frames = SubResource("SpriteFrames_t0qyl")

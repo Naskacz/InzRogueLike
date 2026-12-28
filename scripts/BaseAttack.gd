@@ -1,11 +1,13 @@
 extends Area2D
 
-var _attacker_body: Node = null
-var _attacker_snapshot: Dictionary = {} 
-var direction = Vector2.ZERO
-@export var stun_duration: float = 0.1
+@export var stun_duration: float = 0.0
 @export var speed: float = 0.0
 @export var damage_category = Enums.DamageCategory.PHYSICAL
+@export var can_destroy_projectiles: bool = false
+
+var _attacker_body: Node = null
+var _attacker_snapshot: Dictionary = {}
+var direction: Vector2 = Vector2.ZERO
 var hit_targets: Array = []
 
 func _ready() -> void:
@@ -13,20 +15,25 @@ func _ready() -> void:
 		var sprite = $AnimatedSprite2D
 		sprite.play("default")
 		sprite.animation_finished.connect(queue_free)
-	else:
-		if speed <= 0:
-			get_tree().create_timer(0.2).timeout.connect(queue_free)
+	elif speed <= 0.0:
+		get_tree().create_timer(0.2).timeout.connect(queue_free)
+
 func setup(attacker: Node, stats: StatsManager) -> void:
 	_attacker_body = attacker
 	_attacker_snapshot = CombatFormulas.create_snapshot(stats)
-	
+
 func _physics_process(delta: float) -> void:
-	if speed > 0:
+	if speed > 0.0:
 		global_position += direction * speed * delta
 
 func _on_area_entered(area: Area2D) -> void:
+	if area.is_in_group("EnemyProjectile"):
+		if can_destroy_projectiles:
+			area.queue_free()
+		return
+
 	var body = area.get_parent()
-	if not body:
+	if not is_instance_valid(body):
 		return
 	if is_instance_valid(_attacker_body) and body == _attacker_body:
 		return
@@ -38,14 +45,13 @@ func _on_area_entered(area: Area2D) -> void:
 		hit_targets.append(body)
 		var result = CombatFormulas.calculate_damage_from_snapshot(_attacker_snapshot, target_stats, damage_category)
 		health.take_damage(result.amount, result.is_crit)
-		if body.has_method("apply_stun"):
+		if stun_duration > 0.0 and is_instance_valid(body) and not body.is_queued_for_deletion() and body.has_method("apply_stun"):
 			body.apply_stun(stun_duration)
-		if speed > 0:
+		if speed > 0.0:
 			queue_free()
-
 
 func _on_body_entered(body: Node2D) -> void:
 	if is_instance_valid(_attacker_body) and body == _attacker_body:
 		return
-	if speed > 0:
+	if speed > 0.0:
 		queue_free()

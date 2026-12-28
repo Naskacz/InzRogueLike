@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://375g6jud40da"]
 
-[ext_resource type="Script" uid="uid://h4ru1snm5aup" path="res://Main.gd" id="1_r0du0"]
+[ext_resource type="Script" uid="uid://h4ru1snm5aup" path="res://scripts/Main.gd" id="1_r0du0"]
 [ext_resource type="PackedScene" uid="uid://diygwv781k3tm" path="res://scenes/entities/player/player.tscn" id="1_uu6xs"]
 [ext_resource type="PackedScene" uid="uid://dyhs6uhqwa3on" path="res://scenes/rooms/starting_room.tscn" id="2_cm0pq"]
 [ext_resource type="PackedScene" uid="uid://dbenjs1wvyhey" path="res://scenes/rooms/boss_room_left.tscn" id="3_lhr70"]

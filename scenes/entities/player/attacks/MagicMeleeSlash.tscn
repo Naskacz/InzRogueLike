@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cd3mh7afscn4l"]
 
-[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_3d6ux"]
+[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://scripts/BaseAttack.gd" id="1_3d6ux"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wdj2"]
 

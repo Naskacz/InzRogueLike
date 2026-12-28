@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://lhx1qwxig1ms"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_a1kxe"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://Door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_door"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_ugr7r"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_ox8pn"]
+[ext_resource type="PackedScene" uid="uid://de2v1hcya1r5" path="res://scenes/entities/mobs/ArcherGoblin.tscn" id="4_omaoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_elvrl"]
 size = Vector2(100, 1)
@@ -17,7 +18,7 @@ size = Vector2(640, 360)
 [node name="CrossRoom" type="Node2D" unique_id=1112263247]
 scale = Vector2(2, 2)
 script = ExtResource("1_a1kxe")
-enemy_scenes = Array[PackedScene]([ExtResource("2_ugr7r"), ExtResource("3_ox8pn")])
+enemy_scenes = Array[PackedScene]([ExtResource("2_ugr7r"), ExtResource("3_ox8pn"), ExtResource("4_omaoq")])
 
 [node name="Background" type="Polygon2D" parent="." unique_id=324277238]
 color = Color(0.07, 0.05, 0.04, 1)

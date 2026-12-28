@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mvy7n07p8s4p"]
 
-[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_nejky"]
+[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://scripts/BaseAttack.gd" id="1_nejky"]
 [ext_resource type="Texture2D" uid="uid://c6e3bbyfq5fnj" path="res://assets/MeleeSlash.png" id="2_pnig4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r4134"]
@@ -57,9 +57,10 @@ animations = [{
 z_index = 5
 scale = Vector2(4, 4)
 collision_layer = 0
-collision_mask = 7
+collision_mask = 15
 script = ExtResource("1_nejky")
 stun_duration = 0.3
+can_destroy_projectiles = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=609493658]
 position = Vector2(7.25, 0)

@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_0yeiy"]
 [ext_resource type="Texture2D" uid="uid://b5mu5iothxbvv" path="res://assets/wizard_goblin.png" id="2_1cwvl"]
 [ext_resource type="PackedScene" uid="uid://dyqdsnkrtqpo3" path="res://scenes/entities/mobs/attacks/FireBall.tscn" id="2_53mcq"]
+[ext_resource type="Script" uid="uid://c7spbi5f1o82h" path="res://scripts/ranged_enemy.gd" id="2_wgruw"]
 [ext_resource type="Resource" uid="uid://bm8q3gtrvklea" path="res://characters/wizard_goblin.tres" id="3_cx8di"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1swkh"]
@@ -153,8 +154,23 @@ animations = [{
 }]
 
 [node name="WizardGoblin" unique_id=1083758721 instance=ExtResource("1_0yeiy")]
+script = ExtResource("2_wgruw")
+attack_range = 280.0
+retreat_range = 0.0
+telegraph_duration = 0.3
+projectile_count = 1
+projectile_spread_deg = 15.0
+projectile_speed_override = 0.0
+enable_flee = true
+only_flee_from_warrior = true
+flee_duration = 1.1
+flee_cooldown = 4.0
+flee_speed_multiplier = 0.55
+hit_slow_duration = 1.5
+hit_slow_multiplier = 0.7
+xp_reward = 100.0
 damage_category = 1
-is_ranged = true
+enable_contact_damage = false
 attack_scene = ExtResource("2_53mcq")
 
 [node name="StatsManager" parent="." index="0" unique_id=1973981573]

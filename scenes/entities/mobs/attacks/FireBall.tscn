@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dyqdsnkrtqpo3"]
 
 [ext_resource type="Texture2D" uid="uid://c844jg3jpqspb" path="res://assets/FireBall.png" id="1_dcxqn"]
-[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_squ3f"]
+[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://scripts/BaseAttack.gd" id="1_squ3f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_431c6"]
 
@@ -20,10 +20,9 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="FireBall" type="Area2D" unique_id=995173732]
-collision_layer = 0
+[node name="FireBall" type="Area2D" unique_id=995173732 groups=["EnemyProjectile"]]
+collision_layer = 8
 script = ExtResource("1_squ3f")
-stun_duration = 0.0
 speed = 500.0
 damage_category = 1
 

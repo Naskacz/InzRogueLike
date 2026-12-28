@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d2rvdbjyc2iw4"]
 
-[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://BaseAttack.gd" id="1_265pn"]
+[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://scripts/BaseAttack.gd" id="1_265pn"]
 [ext_resource type="Texture2D" uid="uid://bjm1c2g5qfy1b" path="res://assets/Arrow.png" id="2_lpn6h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8wdj2"]

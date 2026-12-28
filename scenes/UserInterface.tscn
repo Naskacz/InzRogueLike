@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://de3us45p142mk"]
 
 [ext_resource type="Script" uid="uid://d1rrvnfneoen6" path="res://scenes/entities/player/user_interface.gd" id="1_6oa2v"]
-[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://health_bar.gd" id="1_7sn1e"]
+[ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://scripts/health_bar.gd" id="1_7sn1e"]
 [ext_resource type="Script" uid="uid://b7q2npacq078u" path="res://scenes/entities/player/xp_bar.gd" id="3_1at3q"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8wdj2"]

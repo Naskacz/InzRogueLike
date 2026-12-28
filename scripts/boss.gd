@@ -8,7 +8,6 @@ enum AttackType { CHARGE, PROJECTILE_FAN, AOE_BURST }
 @export var charge_speed: float = 550.0
 @export var charge_duration: float = 0.8
 @export var telegraph_duration: float = 0.9
-@export var cooldown_duration: float = 0.1
 @export var aoe_radius: float = 370.0
 @export var aoe_damage_multiplier: float = 1.4
 @export var projectile_count: int = 4
@@ -71,8 +70,7 @@ func _physics_process(delta: float) -> void:
 
 	if is_instance_valid(_player_in_contact) and damage_cooldown <= 0.0:
 		_deal_contact_damage(_player_in_contact)
-		var atk_spd = stats_manager.get_total_attack_speed()
-		damage_cooldown = 1.0 / max(0.1, float(atk_spd))
+		damage_cooldown = _get_attack_cooldown()
 
 func _process_chase() -> void:
 	nav_agent.target_position = player.global_position
@@ -151,7 +149,7 @@ func _process_attack() -> void:
 
 	if _state_timer <= 0.0:
 		_state = State.COOLDOWN
-		_state_timer = cooldown_duration
+		_state_timer = _get_attack_cooldown()
 
 func _fire_projectile_fan() -> void:
 	if not attack_scene:

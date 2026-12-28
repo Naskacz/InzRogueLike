@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bl7wprvbvyd1b"]
+
+[ext_resource type="Script" uid="uid://cleo2vnmyja5w" path="res://scripts/BaseAttack.gd" id="1_7qs7y"]
+[ext_resource type="Texture2D" uid="uid://ced6apja3fid3" path="res://assets/fx_arrow.png" id="2_7qs7y"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_431c6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ll7n3"]
+atlas = ExtResource("2_7qs7y")
+region = Rect2(0, 0, 8, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_206gv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ll7n3")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="ArcherArrow" type="Area2D" unique_id=995173732 groups=["EnemyProjectile"]]
+collision_layer = 8
+script = ExtResource("1_7qs7y")
+speed = 500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=779281520]
+shape = SubResource("CircleShape2D_431c6")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1475724033]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_206gv")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
