@@ -11,6 +11,7 @@ enum State { MOVE, TELEGRAPH, COOLDOWN }
 @export var aoe_damage_multiplier: float = 1.0
 @export var aoe_color: Color = Color(0.7, 0.25, 1.0)
 @export var puddle_scene: PackedScene 
+@export var can_be_interrupted: bool =  true
 
 var _state: State = State.MOVE
 var _state_timer: float = 0.0
@@ -33,15 +34,16 @@ func _physics_process(delta: float) -> void:
 
 	if stun_timer > 0.0:
 		stun_timer -= delta
-		if _state == State.TELEGRAPH:
-			_state = State.COOLDOWN
-			_state_timer = _get_attack_cooldown() * 0.5
-			if sprite:
-				sprite.modulate = Color.WHITE
-			queue_redraw()
-		velocity = Vector2.ZERO
-		move_and_slide()
-		return
+		if can_be_interrupted:
+			if _state == State.TELEGRAPH:
+				_state = State.COOLDOWN
+				_state_timer = _get_attack_cooldown() * 0.5
+				if sprite:
+					sprite.modulate = Color.WHITE
+				queue_redraw()
+			velocity = Vector2.ZERO
+			move_and_slide()
+			return
 
 	_state_timer -= delta
 	match _state:
@@ -49,7 +51,7 @@ func _physics_process(delta: float) -> void:
 			_process_move()
 		State.TELEGRAPH:
 			velocity = Vector2.ZERO
-			_update_animation()
+			sprite.play("cast")
 			_aoe_progress = 1.0 - max(0.0, _state_timer / max(0.01, telegraph_duration))
 			queue_redraw()
 			if _state_timer <= 0.0:
