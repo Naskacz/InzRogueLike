@@ -153,14 +153,15 @@ animations = [{
 
 [node name="GolemGoblin" unique_id=1083758721 instance=ExtResource("1_gwjc2")]
 script = ExtResource("2_306rx")
-lock_on_player = true
-attack_range = 340.0
-telegraph_duration = 0.85
-aoe_radius = 85.0
-aoe_damage_multiplier = 1.0
-aoe_color = Color(0.7, 0.25, 1, 1)
+lock_on_player = false
+attack_range = 115.0
+telegraph_duration = 0.95
+aoe_radius = 120.0
+aoe_damage_multiplier = 1.5
+aoe_color = Color(0.67290825, 0.5069974, 0.42674586, 1)
 puddle_scene = null
-xp_reward = 100.0
+can_be_interrupted = false
+xp_reward = 150.0
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
 sprite_frames = SubResource("SpriteFrames_t0qyl")

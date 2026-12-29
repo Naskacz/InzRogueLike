@@ -152,24 +152,32 @@ animations = [{
 "speed": 5.0
 }]
 
-[node name="SniperGoblin" unique_id=1083758721 instance=ExtResource("1_fda2j")]
+[node name="SniperGoblin" unique_id=1083758721 node_paths=PackedStringArray("aim_line") instance=ExtResource("1_fda2j")]
 script = ExtResource("2_ty30c")
-attack_range = 1000.0
+attack_range = 480.0
 retreat_range = 0.0
-telegraph_duration = 0.3
+telegraph_duration = 0.5
 projectile_count = 1
 projectile_spread_deg = 15.0
-projectile_speed_override = 700.0
+projectile_speed_override = 620.0
+aim_line = NodePath("Line2D")
 enable_flee = true
 only_flee_from_warrior = true
 flee_duration = 1.1
-flee_cooldown = 4.0
+flee_cooldown = 5.0
 flee_speed_multiplier = 0.55
 hit_slow_duration = 1.5
 hit_slow_multiplier = 0.7
-xp_reward = 100.0
+xp_reward = 180.0
+enable_contact_damage = false
 attack_scene = ExtResource("3_ty30c")
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
 sprite_frames = SubResource("SpriteFrames_8wdj2")
 animation = &"idle"
+
+[node name="Line2D" type="Line2D" parent="." index="8" unique_id=644488670]
+visible = false
+points = PackedVector2Array(0, 0, 500, 0)
+width = 1.0
+default_color = Color(1, 0, 0, 1)

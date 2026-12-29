@@ -1,0 +1,178 @@
+[gd_scene format=3 uid="uid://tm0ae5l8k8fb"]
+
+[ext_resource type="PackedScene" uid="uid://chrant3ceucj1" path="res://scenes/entities/mobs/GolemGoblin.tscn" id="1_kvvhp"]
+[ext_resource type="Texture2D" uid="uid://m28s6qxibehw" path="res://assets/aoe_cultist_goblin.png" id="2_cy0k2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ij88"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kpyd"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mot6o"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3q7e"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mltti"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e3vt3"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_352cj"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m548x"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_14ku1"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ail5q"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ma6fc"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lsmv"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ep3yb"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01heu"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lduo"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yelrf"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wqdkl"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8sqo1"]
+atlas = ExtResource("2_cy0k2")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kvvhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ij88")
+}],
+"loop": 1,
+"name": &"cast",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kpyd")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mot6o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3q7e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mltti")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e3vt3")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_352cj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m548x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_14ku1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ail5q")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ma6fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lsmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ep3yb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01heu")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lduo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yelrf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wqdkl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8sqo1")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="AoeCultistGoblin" unique_id=1083758721 instance=ExtResource("1_kvvhp")]
+lock_on_player = true
+attack_range = 340.0
+telegraph_duration = 0.8
+aoe_radius = 85.0
+aoe_damage_multiplier = 1.1
+aoe_color = Color(0.7019608, 0.2509804, 1, 1)
+can_be_interrupted = true
+damage_category = 1
+enable_contact_damage = false
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
+sprite_frames = SubResource("SpriteFrames_kvvhp")
+animation = &"cast"
