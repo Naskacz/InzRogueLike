@@ -30,25 +30,25 @@ func _process(_delta: float) -> void:
 #	return total
 
 func get_total_strength() -> int:
-	return base_data.strength + (current_level - 1) * base_data.strength_gain + int(get_bonus("strength"))
+	return base_data.strength + (current_level - 1) * base_data.strength_gain + ceili(get_bonus("strength"))
 
 func get_total_intellect() -> int:
-	return base_data.intellect + (current_level - 1) * base_data.intellect_gain + int(get_bonus("intellect"))
+	return base_data.intellect + (current_level - 1) * base_data.intellect_gain + ceili(get_bonus("intellect"))
 
 func get_total_agility() -> int:
-	return base_data.agility + (current_level - 1) * base_data.agility_gain + int(get_bonus("agility"))
+	return base_data.agility + (current_level - 1) * base_data.agility_gain + ceili(get_bonus("agility"))
 
 func get_total_movement_speed() -> int:
-	return roundi(base_data.movement_speed + get_total_agility() * 0.5 + get_bonus("movement_speed"))
+	return ceili(base_data.movement_speed + get_total_agility() * 0.5 + ceili(get_bonus("movement_speed")))
 
 func get_total_max_health() -> int:
-	return roundi(base_data.max_health + (current_level - 1) * base_data.max_health_gain + get_total_strength() * 3.0 + get_bonus("max_health"))
+	return ceili(base_data.max_health + (current_level - 1) * base_data.max_health_gain + get_total_strength() * 3.0 + ceili(get_bonus("max_health")))
 
 func get_total_armor() -> int:
-	return roundi(base_data.armor + get_bonus("armor"))
+	return (base_data.armor + ceili(get_bonus("armor")))
 
 func get_total_resistance() -> int:
-	return roundi(base_data.resistance + get_bonus("resistance"))
+	return (base_data.resistance + ceili(get_bonus("resistance")))
 
 func get_total_xp_multiplier() -> float:
 	return base_data.xp_multiplier + get_total_intellect() * 0.05 + get_bonus("xp_multiplier")
@@ -67,10 +67,10 @@ func level_up():
 	leveled_up.emit(current_level)
 func get_total_attack_damage() -> int:
 	var scaling = max(get_total_strength() * 0.75, get_total_agility() * 0.5)
-	return roundi(base_data.attack_damage + scaling + get_bonus("attack_damage"))
+	return ceili(base_data.attack_damage + scaling + ceili(get_bonus("attack_damage")))
 
 func get_total_magic_damage() -> int:
-	return roundi(base_data.magic_damage + get_total_intellect() * 1 + get_bonus("magic_damage"))
+	return ceili(base_data.magic_damage + get_total_intellect() * 1 + ceili(get_bonus("magic_damage")))
 
 func get_total_attack_speed() -> float:
 	return base_data.attack_speed + get_total_agility() * 0.03 + get_bonus("attack_speed")
@@ -91,10 +91,10 @@ func get_total_magic_crit_multiplier() -> float:
 	return result
 	
 func get_total_armor_penetration() -> int:
-	return roundi(base_data.armor_penetration + get_bonus("armor_penetration"))
+	return ceili(base_data.armor_penetration + ceili(get_bonus("armor_penetration")))
 
 func get_total_resistance_penetration() -> int:
-	return roundi(base_data.resistance_penetration + get_bonus("resistance_penetration"))
+	return ceili(base_data.resistance_penetration + ceili(get_bonus("resistance_penetration")))
 
 func get_run_gained_stats() -> Dictionary:
 	var gained := run_bonuses.duplicate()
