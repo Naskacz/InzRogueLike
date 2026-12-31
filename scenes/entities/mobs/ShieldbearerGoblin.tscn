@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://b8unmj6snfamu"]
+
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_i60fa"]
+[ext_resource type="Script" uid="uid://cd6qwa5bmsqb1" path="res://scripts/shieldbearer_enemy.gd" id="2_hcumy"]
+[ext_resource type="Texture2D" uid="uid://c2detcnsufgut" path="res://assets/shieldbearer_goblin.png" id="3_hcumy"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s0vpy"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsw5p"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6kx3"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yxxdl"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ai80n"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xoiwr"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c1pwf"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k86y1"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ls3ye"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_locdw"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_57110"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ten2m"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su4eq"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1tvi1"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_er8u0"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xdwuq"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c34h"]
+atlas = ExtResource("3_hcumy")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i60fa"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s0vpy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsw5p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6kx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yxxdl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ai80n")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xoiwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c1pwf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k86y1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ls3ye")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_locdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_57110")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ten2m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su4eq")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1tvi1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_er8u0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xdwuq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c34h")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="ShieldbearerGoblin" unique_id=1083758721 instance=ExtResource("1_i60fa")]
+script = ExtResource("2_hcumy")
+advance_speed_multiplier = 0.72
+turn_speed = 1.6
+shield_arc_deg = 120.0
+shield_radius = 34.0
+front_damage_reduction = 0.65
+backstab_visual_dot = -0.2
+bash_trigger_range = 78.0
+bash_speed = 280.0
+windup_duration = 0.55
+bash_duration = 0.22
+bash_damage_multiplier = 1.2
+xp_reward = 100.0
+enable_contact_damage = false
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
+sprite_frames = SubResource("SpriteFrames_i60fa")

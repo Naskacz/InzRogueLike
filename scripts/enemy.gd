@@ -12,6 +12,7 @@ class_name BaseEnemy
 @export var damage_category: Enums.DamageCategory = Enums.DamageCategory.PHYSICAL
 @export var enable_contact_damage: bool = true
 @export var attack_scene: PackedScene
+@export var post_contact_pause: float = 0.25
 
 var stun_timer: float = 0.0
 var player: Node2D = null
@@ -19,6 +20,7 @@ var _player_in_contact: Node2D = null
 var damage_cooldown: float = 0.0
 var _last_hp: int = -1
 var _is_dead: bool = false
+var _contact_pause_timer: float = 0.0
 
 func _ready() -> void:
 	if contact_area:
@@ -48,15 +50,20 @@ func _physics_process(delta: float) -> void:
 		return
 
 	if damage_cooldown > 0.0:
-		damage_cooldown -= -delta
-
+		damage_cooldown -= delta
+	if _contact_pause_timer > 0.0:
+		_contact_pause_timer = maxf(0.0, _contact_pause_timer - delta)
 	if stun_timer > 0.0:
 		stun_timer -= delta
 		velocity = Vector2.ZERO
 		move_and_slide()
 		_update_animation()
 		return
-
+	if _contact_pause_timer > 0.0:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		_update_animation()
+		return
 	_navigate_to(player.global_position)
 	_update_animation()
 
@@ -100,6 +107,8 @@ func _deal_contact_damage(target: Node2D) -> void:
 	if health and target_stats and stats_manager:
 		var result = CombatFormulas.calculate_damage(stats_manager, target_stats, damage_category)
 		health.take_damage(result.amount)
+		if post_contact_pause > 0.0:
+			_contact_pause_timer = post_contact_pause
 
 func _on_died() -> void:
 	if _is_dead:
@@ -128,3 +137,6 @@ func _update_animation() -> void:
 func _get_attack_cooldown() -> float:
 	var atk_spd := maxf(0.1, float(stats_manager.get_total_attack_speed()))
 	return 1.0 / atk_spd
+
+func modify_incoming_damage(amount: int, _source_pos: Vector2, _is_ranged: bool = false) -> int:
+	return amount

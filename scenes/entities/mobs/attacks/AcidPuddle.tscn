@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cfs35mmj4oeru"]
+
+[ext_resource type="Script" uid="uid://cif0trlviirmy" path="res://scripts/acid_puddle.gd" id="1_7fg02"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8wdj2"]
+radius = 75.0
+
+[node name="AcidPuddle" type="Area2D" unique_id=59556418]
+collision_layer = 0
+script = ExtResource("1_7fg02")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1836307215]
+shape = SubResource("CircleShape2D_8wdj2")

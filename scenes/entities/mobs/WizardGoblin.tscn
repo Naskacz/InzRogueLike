@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b5mu5iothxbvv" path="res://assets/wizard_goblin.png" id="2_1cwvl"]
 [ext_resource type="PackedScene" uid="uid://dyqdsnkrtqpo3" path="res://scenes/entities/mobs/attacks/FireBall.tscn" id="2_53mcq"]
 [ext_resource type="Script" uid="uid://c7spbi5f1o82h" path="res://scripts/ranged_enemy.gd" id="2_wgruw"]
-[ext_resource type="Resource" uid="uid://bm8q3gtrvklea" path="res://characters/wizard_goblin.tres" id="3_cx8di"]
+[ext_resource type="Resource" uid="uid://bm8q3gtrvklea" path="res://tres/mobs/wizard_goblin.tres" id="3_cx8di"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1swkh"]
 atlas = ExtResource("2_1cwvl")

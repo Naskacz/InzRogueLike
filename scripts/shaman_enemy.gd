@@ -14,7 +14,7 @@ enum State { POSITION, CHANNEL_HEAL, CHANNEL_SUMMON, FLEE, COOLDOWN }
 @export_group("Summon Settings")
 @export var summon_scene: PackedScene
 @export var summon_count: int = 2
-@export var max_alive_summons: int = 4
+@export var max_summons: int = 1
 @export var summon_radius: float = 56.0
 @export var kill_summons_on_death: bool = false
 @export_flags_2d_physics var wall_collision_mask: int = 1
@@ -34,6 +34,7 @@ var _flee_dir: Vector2 = Vector2.RIGHT
 var _heal_targets: Array[Node2D] = []
 var _alive_summons: Array[Node] = []
 var _hit_slow_timer: float = 0.0
+var _total_summoned: int = 0
 
 func _ready() -> void:
 	super._ready()
@@ -67,14 +68,14 @@ func _physics_process(delta: float) -> void:
 			_process_position(dist)
 		State.CHANNEL_HEAL:
 			velocity = Vector2.ZERO
-			_update_animation()
+			sprite.play("cast")
 			queue_redraw()
 			if _state_timer <= 0.0:
 				_finish_heal()
 				_enter_cooldown()
 		State.CHANNEL_SUMMON:
 			velocity = Vector2.ZERO
-			_update_animation()
+			sprite.play("cast")
 			queue_redraw()
 			if _state_timer <= 0.0:
 				_finish_summon()
@@ -112,7 +113,7 @@ func _try_start_action() -> void:
 		queue_redraw()
 		return
 
-	if summon_scene and _alive_summons.size() < max_alive_summons:
+	if summon_scene and _total_summoned < max_summons:
 		_state = State.CHANNEL_SUMMON
 		_state_timer = channel_duration
 		if sprite:
@@ -157,7 +158,9 @@ func _finish_heal() -> void:
 func _finish_summon() -> void:
 	if not summon_scene:
 		return
-	var to_spawn := mini(summon_count, max_alive_summons - _alive_summons.size())
+	var to_spawn := mini(summon_count, max_summons - _total_summoned)
+	if to_spawn <= 0:
+		return
 	var container = get_tree().get_first_node_in_group("EnemiesContainer")
 	var parent_node: Node = container if container else get_tree().current_scene
 
@@ -169,6 +172,7 @@ func _finish_summon() -> void:
 		parent_node.add_child.call_deferred(minion)
 		minion.set_deferred("global_position", spawn_pos)
 		_alive_summons.append(minion)
+		_total_summoned += 1
 
 func _validate_spawn_pos(desired_pos: Vector2) -> Vector2:
 	var query := PhysicsRayQueryParameters2D.create(global_position, desired_pos, wall_collision_mask)

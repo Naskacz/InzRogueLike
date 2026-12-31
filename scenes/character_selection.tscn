@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cd4bc4k54n7cc"]
 
 [ext_resource type="Script" uid="uid://ep2b6751j3dm" path="res://game/character_selection.gd" id="1_f1rne"]
-[ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://characters/warrior.tres" id="2_tn84u"]
-[ext_resource type="Resource" uid="uid://cxwoh5b5yhqd3" path="res://characters/mage.tres" id="3_c10lg"]
-[ext_resource type="Resource" uid="uid://c6hj0wx0f4mdo" path="res://characters/hunter.tres" id="4_cq8is"]
+[ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://tres/player/warrior.tres" id="2_tn84u"]
+[ext_resource type="Resource" uid="uid://cxwoh5b5yhqd3" path="res://tres/player/mage.tres" id="3_c10lg"]
+[ext_resource type="Resource" uid="uid://c6hj0wx0f4mdo" path="res://tres/player/hunter.tres" id="4_cq8is"]
 
 [node name="CharacterSelection" type="Control" unique_id=310516477]
 layout_mode = 3

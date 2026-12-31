@@ -126,38 +126,31 @@ func _deal_bash_damage() -> void:
 		var result = CombatFormulas.calculate_damage(stats_manager, target_stats, damage_category)
 		health.take_damage(int(result.amount * bash_damage_multiplier), result.is_crit)
 
-# Publiczny helper — możesz go też wywołać bezpośrednio ze skryptu pocisku gracza
 func is_blocking_from(source_pos: Vector2) -> bool:
-	if _is_dead or stun_timer > 0.0:
+	if _is_dead:
 		return false
 	var to_source := global_position.direction_to(source_pos)
 	if to_source == Vector2.ZERO:
 		return false
 	return absf(angle_difference(_facing_dir.angle(), to_source.angle())) <= deg_to_rad(shield_arc_deg * 0.5)
 
-func _on_damaged(amount: int) -> void:
-	if _is_dead or not is_instance_valid(player) or amount <= 0:
-		return
 
-	if is_blocking_from(player.global_position):
-		var refund := clampi(roundi(amount * front_damage_reduction), 0, maxi(0, amount - 1))
-		if refund > 0:
-			call_deferred("_refund_blocked_damage", refund)
+func modify_incoming_damage(amount: int, source_pos: Vector2, _is_ranged: bool = false) -> int:
+	if _is_dead or amount <= 0:
+		return amount
+
+	if is_blocking_from(source_pos):
 		_shield_flash_timer = 0.16
 		queue_redraw()
-	else:
-		var to_player := global_position.direction_to(player.global_position)
-		if to_player != Vector2.ZERO and _facing_dir.dot(to_player) <= backstab_visual_dot:
-			_backstab_flash_timer = 0.16
-			if sprite:
-				sprite.modulate = Color(1.0, 0.9, 0.35)
+		var reduction := clampf(front_damage_reduction, 0.0, 1.0)
+		return maxi(1, roundi(amount * (1.0 - reduction)))
 
-func _refund_blocked_damage(refund: int) -> void:
-	if _is_dead or not health_component:
-		return
-	if "current_health" in health_component and "max_health" in health_component:
-		health_component.current_health = mini(health_component.max_health, health_component.current_health + refund)
-		health_component.health_changed.emit(health_component.current_health, health_component.max_health)
+	var to_source := global_position.direction_to(source_pos)
+	if to_source != Vector2.ZERO and _facing_dir.dot(to_source) <= backstab_visual_dot:
+		_backstab_flash_timer = 0.16
+		if sprite:
+			sprite.modulate = Color(1.0, 0.9, 0.35)
+	return amount
 
 func _draw() -> void:
 	var half_arc := deg_to_rad(shield_arc_deg * 0.5)

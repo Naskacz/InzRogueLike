@@ -9,7 +9,6 @@ enum State { CHASE, CHARGE_AURA, REFLECT_ACTIVE, COOLDOWN }
 @export var aura_active_duration: float = 1.8
 @export var aura_cooldown: float = 4.2
 @export var hits_to_trigger_aura: int = 3
-@export var melee_break_range: float = 105.0
 @export var shatter_stun_duration: float = 1.1
 @export var ranged_damage_reduction: float = 0.75
 @export var aura_radius: float = 42.0
@@ -43,6 +42,8 @@ func _physics_process(delta: float) -> void:
 
 	if stun_timer > 0.0:
 		stun_timer -= delta
+		if stun_timer <= 0.0 and _state != State.REFLECT_ACTIVE and _state != State.CHARGE_AURA and sprite:
+			sprite.modulate = Color.WHITE
 		velocity = Vector2.ZERO
 		move_and_slide()
 		_update_animation()
@@ -103,22 +104,27 @@ func _shatter_aura() -> void:
 	if sprite:
 		sprite.modulate = Color(1.0, 0.6, 0.9)
 
+func modify_incoming_damage(amount: int, _source_pos: Vector2, is_ranged: bool = false) -> int:
+	if _is_dead or amount <= 0:
+		return amount
+
+	if _state == State.REFLECT_ACTIVE:
+		if is_ranged:
+			if _reflect_cd_timer <= 0.0:
+				_reflect_cd_timer = reflect_shot_cooldown
+				call_deferred("_fire_reflect_shard")
+			var reduction := clampf(ranged_damage_reduction, 0.0, 1.0)
+			return maxi(1, roundi(amount * (1.0 - reduction)))
+		else:
+			_shatter_aura()
+			return amount
+
+	return amount
+
 func _on_damaged(amount: int) -> void:
 	if _is_dead or not is_instance_valid(player) or amount <= 0:
 		return
-
-	var dist := global_position.distance_to(player.global_position)
-	if _state == State.REFLECT_ACTIVE:
-		if dist <= melee_break_range:
-			_shatter_aura()
-			return
-		var refund := clampi(roundi(amount * ranged_damage_reduction), 0, maxi(0, amount - 1))
-		if refund > 0:
-			call_deferred("_refund_blocked_damage", refund)
-		if _reflect_cd_timer <= 0.0:
-			_reflect_cd_timer = reflect_shot_cooldown
-			call_deferred("_fire_reflect_shard")
-	elif _state == State.CHASE:
+	if _state == State.CHASE:
 		_hits_taken += 1
 		if _hits_taken >= hits_to_trigger_aura and _aura_cooldown_timer <= 0.0:
 			_start_aura_charge()
@@ -147,13 +153,6 @@ func _fire_reflect_shard() -> void:
 	if "damage_category" in proj:
 		proj.damage_category = damage_category
 	get_tree().current_scene.add_child(proj)
-
-func _refund_blocked_damage(refund: int) -> void:
-	if _is_dead or not health_component:
-		return
-	if "current_health" in health_component and "max_health" in health_component:
-		health_component.current_health = mini(health_component.max_health, health_component.current_health + refund)
-		health_component.health_changed.emit(health_component.current_health, health_component.max_health)
 
 func _draw() -> void:
 	if _state != State.CHARGE_AURA and _state != State.REFLECT_ACTIVE:

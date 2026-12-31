@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://diygwv781k3tm"]
 
 [ext_resource type="Script" uid="uid://co28dcge002v0" path="res://scripts/player.gd" id="1_i3pqv"]
-[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="1_onrkg"]
-[ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://characters/warrior.tres" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://scripts/stats_manager.gd" id="1_onrkg"]
+[ext_resource type="Resource" uid="uid://oskrk7rqw8se" path="res://tres/player/warrior.tres" id="2_i3pqv"]
 [ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://scripts/health_component.gd" id="5_p47bc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]

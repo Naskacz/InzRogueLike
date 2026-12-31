@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://r7bwl4xlp7vi"]
 
 [ext_resource type="Script" uid="uid://be28020yj2tnn" path="res://scripts/enemy.gd" id="1_q3lbq"]
-[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://characters/stats_manager.gd" id="2_nrksm"]
-[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://characters/basic_goblin.tres" id="3_kdkdh"]
+[ext_resource type="Script" uid="uid://dd3icv2mxvcvq" path="res://scripts/stats_manager.gd" id="2_nrksm"]
+[ext_resource type="Resource" uid="uid://dnccsn1uemnte" path="res://tres/mobs/basic_goblin.tres" id="3_kdkdh"]
 [ext_resource type="Script" uid="uid://da5nhxyfjp0d" path="res://scripts/health_component.gd" id="4_k2i8l"]
 [ext_resource type="Script" uid="uid://bbl4ofmcexfu7" path="res://scripts/health_bar.gd" id="5_jl82r"]
 [ext_resource type="Texture2D" uid="uid://dmnvx5sst871r" path="res://assets/basic_goblin.png" id="6_mftu7"]
@@ -170,7 +170,7 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_q3lbq")
-xp_reward = 25.0
+xp_reward = 50.0
 
 [node name="StatsManager" type="Node" parent="." unique_id=1973981573]
 script = ExtResource("2_nrksm")

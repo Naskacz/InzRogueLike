@@ -51,7 +51,10 @@ func _physics_process(delta: float) -> void:
 			_process_move()
 		State.TELEGRAPH:
 			velocity = Vector2.ZERO
-			sprite.play("cast")
+			if sprite and sprite.sprite_frames.has_animation("cast"):
+				sprite.play("cast")
+			else:
+				_update_animation()
 			_aoe_progress = 1.0 - max(0.0, _state_timer / max(0.01, telegraph_duration))
 			queue_redraw()
 			if _state_timer <= 0.0:

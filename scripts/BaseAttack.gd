@@ -11,10 +11,12 @@ var direction: Vector2 = Vector2.ZERO
 var hit_targets: Array = []
 
 func _ready() -> void:
+	if direction != Vector2.ZERO:
+		rotation = direction.angle()
 	if has_node("AnimatedSprite2D"):
 		var sprite = $AnimatedSprite2D
 		sprite.play("default")
-		sprite.animation_finished.connect(queue_free)
+		#sprite.animation_finished.connect(queue_free)
 	elif speed <= 0.0:
 		get_tree().create_timer(0.2).timeout.connect(queue_free)
 
@@ -44,7 +46,12 @@ func _on_area_entered(area: Area2D) -> void:
 	if body not in hit_targets and health and target_stats:
 		hit_targets.append(body)
 		var result = CombatFormulas.calculate_damage_from_snapshot(_attacker_snapshot, target_stats, damage_category)
-		health.take_damage(result.amount, result.is_crit)
+		var final_dmg: int = result.amount
+		var is_ranged: bool = speed > 0.0
+		if body.has_method("modify_incoming_damage"):
+			var hit_from: Vector2 = global_position - direction.normalized() * 50.0 if speed > 0.0 else (_attacker_body.global_position if is_instance_valid(_attacker_body) else global_position)
+			final_dmg = body.modify_incoming_damage(final_dmg, hit_from, is_ranged)
+		health.take_damage(final_dmg, result.is_crit)
 		if stun_duration > 0.0 and is_instance_valid(body) and not body.is_queued_for_deletion() and body.has_method("apply_stun"):
 			body.apply_stun(stun_duration)
 		if speed > 0.0:
