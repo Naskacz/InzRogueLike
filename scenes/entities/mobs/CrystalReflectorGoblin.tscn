@@ -159,7 +159,6 @@ aura_charge_duration = null
 aura_active_duration = null
 aura_cooldown = null
 hits_to_trigger_aura = null
-melee_break_range = null
 shatter_stun_duration = null
 ranged_damage_reduction = null
 aura_radius = null
