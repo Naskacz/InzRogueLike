@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bgj3dsrv4gkjr"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_718g2"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_door"]
 [ext_resource type="PackedScene" uid="uid://chrant3ceucj1" path="res://scenes/entities/mobs/GolemGoblin.tscn" id="2_1qhxs"]
 
 [sub_resource type="RectangleShape2D" id="DoorShape_Top"]

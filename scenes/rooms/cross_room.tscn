@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://lhx1qwxig1ms"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_a1kxe"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_door"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_ugr7r"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_ox8pn"]
 [ext_resource type="PackedScene" uid="uid://de2v1hcya1r5" path="res://scenes/entities/mobs/ArcherGoblin.tscn" id="4_omaoq"]
@@ -88,13 +88,10 @@ shape = SubResource("RoomShape")
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=5957487]
 
 [node name="EnemySpawn" type="Marker2D" parent="SpawnPoints" unique_id=1260169119]
-position = Vector2(225, 100)
+position = Vector2(320, 120)
 
 [node name="EnemySpawn2" type="Marker2D" parent="SpawnPoints" unique_id=1603836767]
-position = Vector2(415, 100)
+position = Vector2(380, 200)
 
 [node name="EnemySpawn3" type="Marker2D" parent="SpawnPoints" unique_id=62219316]
-position = Vector2(225, 260)
-
-[node name="EnemySpawn4" type="Marker2D" parent="SpawnPoints" unique_id=142164414]
-position = Vector2(415, 260)
+position = Vector2(260, 200)

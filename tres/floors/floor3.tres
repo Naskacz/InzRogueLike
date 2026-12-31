@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="FloorTheme" format=3 uid="uid://cnfxrimgaf76e"]
+
+[ext_resource type="PackedScene" uid="uid://bh0kgcxox8mf8" path="res://scenes/entities/mobs/ShamanGoblin.tscn" id="1_5btla"]
+[ext_resource type="Script" uid="uid://bunke6m5oxgw2" path="res://scripts/floor_theme.gd" id="1_mutqq"]
+[ext_resource type="Texture2D" uid="uid://bwgeu4duknpc2" path="res://assets/inprogress/floor_textures_16x16/floor_3_bg.png" id="1_xny2o"]
+[ext_resource type="PackedScene" uid="uid://buqfvv778777g" path="res://scenes/entities/mobs/SniperGoblin.tscn" id="2_1ulvw"]
+[ext_resource type="PackedScene" uid="uid://uq8xt5agrogw" path="res://scenes/entities/mobs/SpitterGoblin.tscn" id="3_p01mo"]
+[ext_resource type="PackedScene" uid="uid://bb6n8dngs8iuh" path="res://scenes/entities/mobs/CrystalReflectorGoblin.tscn" id="4_xny2o"]
+[ext_resource type="PackedScene" uid="uid://chrant3ceucj1" path="res://scenes/entities/mobs/GolemGoblin.tscn" id="5_t1ija"]
+[ext_resource type="PackedScene" uid="uid://b8unmj6snfamu" path="res://scenes/entities/mobs/ShieldbearerGoblin.tscn" id="6_l1q4v"]
+[ext_resource type="PackedScene" uid="uid://b5arryisr7snt" path="res://scenes/entities/mobs/BomberGoblin.tscn" id="7_gt3c6"]
+[ext_resource type="PackedScene" uid="uid://tm0ae5l8k8fb" path="res://scenes/entities/mobs/AoeCultistGoblin.tscn" id="9_t1ija"]
+[ext_resource type="Texture2D" uid="uid://dtpcplsochi6m" path="res://assets/inprogress/floor_textures_16x16/floor_3_floor.png" id="10_t1ija"]
+
+[resource]
+script = ExtResource("1_mutqq")
+background_texture = ExtResource("1_xny2o")
+floor_texture = ExtResource("10_t1ija")
+enemy_scenes = Array[PackedScene]([ExtResource("1_5btla"), ExtResource("2_1ulvw"), ExtResource("3_p01mo"), ExtResource("4_xny2o"), ExtResource("5_t1ija"), ExtResource("6_l1q4v"), ExtResource("7_gt3c6"), ExtResource("9_t1ija")])
+metadata/_custom_type_script = "uid://bunke6m5oxgw2"

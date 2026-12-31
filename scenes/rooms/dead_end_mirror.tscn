@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dt31lnvc1khay"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_54ulc"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_orbtg"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_orbtg"]
 [ext_resource type="PackedScene" uid="uid://jndg6uruqbgh" path="res://scenes/entities/mobs/ChargerGoblin.tscn" id="2_gf7k0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d31e2"]

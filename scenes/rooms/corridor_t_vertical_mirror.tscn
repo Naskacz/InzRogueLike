@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c744kb1ul8w7u"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_npxbd"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_oa36u"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_oa36u"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_2dmc8"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_b84ap"]
 [ext_resource type="PackedScene" uid="uid://de2v1hcya1r5" path="res://scenes/entities/mobs/ArcherGoblin.tscn" id="4_7qnlu"]
@@ -13,7 +13,7 @@ size = Vector2(100, 20)
 size = Vector2(20, 100)
 
 [sub_resource type="RectangleShape2D" id="RoomShape"]
-size = Vector2(370, 360)
+size = Vector2(314, 260)
 
 [node name="CorridorTVertical" type="Node2D" unique_id=1534966518]
 scale = Vector2(2, 2)
@@ -56,7 +56,7 @@ direction = Vector2i(-1, 0)
 shape = SubResource("DoorShape_Side")
 
 [node name="DoorDown" type="Area2D" parent="." unique_id=1930393537]
-position = Vector2(320, 296)
+position = Vector2(320, 295)
 script = ExtResource("1_oa36u")
 direction = Vector2i(0, 1)
 
@@ -68,7 +68,7 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1955936350]
-position = Vector2(185, 180)
+position = Vector2(213, 175)
 shape = SubResource("RoomShape")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1141509803]

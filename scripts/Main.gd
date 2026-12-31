@@ -5,8 +5,11 @@ extends Node2D
 @export var room_scenes: Array[PackedScene]
 @export var player_scene: PackedScene
 @export var number_of_rooms: int = 5
-@export var room_size: Vector2 = Vector2(640, 360)*2
+@export var room_size: Vector2 = Vector2(640, 360) * 2
 @export var max_layout_attempts: int = 200
+@export var max_floors: int = 3
+@export var floor_themes: Array[FloorTheme] = []
+
 @onready var nav_region: NavigationRegion2D = $NavigationRegion2D
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const DOOR_NAMES = {
@@ -20,17 +23,22 @@ var game_ready: bool = false
 var room_registry: Dictionary = {}
 var room_instances: Dictionary = {}
 var current_floor: int = 1
-var max_floors: int = 3
+var current_theme: FloorTheme = null
 var player: Node2D = null
 
 signal floor_changed(new_floor: int)
 
 func _ready() -> void:
 	analyze_room_scenes()
+	current_theme = get_current_theme()
 	generate_dungeon()
 	floor_changed.emit(current_floor)
 
-# Zapisuje, w których kierunkach pokój ma drzwi (klucz: kierunek, wartość: bool).
+func get_current_theme() -> FloorTheme:
+	if floor_themes.is_empty():
+		return null
+	return floor_themes[clampi(current_floor - 1, 0, floor_themes.size() - 1)]
+
 func analyze_room_scenes() -> void:
 	var all_scenes: Array[PackedScene] = []
 	all_scenes.append_array(room_scenes)
@@ -48,7 +56,6 @@ func analyze_room_scenes() -> void:
 		room_registry[scene.resource_path] = doors
 		instance.free()
 
-# Zwraca tylko te sceny, których drzwi dokładnie zgadzają się z sąsiadami w danej komórce.
 func get_matching_scenes(candidates: Array[PackedScene], grid_pos: Vector2i) -> Array[PackedScene]:
 	var result: Array[PackedScene] = []
 	for scene in candidates:
@@ -74,7 +81,6 @@ func count_neighbors(cell: Vector2i) -> int:
 func distance_from_start(cell: Vector2i) -> int:
 	return abs(cell.x) + abs(cell.y)
 
-# Losuje układ komórek: start w (0,0) z czterema sąsiadami, reszta dorasta od istniejących.
 func build_layout() -> Array[Vector2i]:
 	var start := Vector2i.ZERO
 	var cells: Array[Vector2i] = [start]
@@ -88,7 +94,6 @@ func build_layout() -> Array[Vector2i]:
 			cells.append(next_cell)
 	return cells
 
-# Przypisuje sceny do komórek. Zwraca pustą tablicę, jeśli któraś komórka nie ma pasującego pokoju.
 func assign_scenes(cells: Array[Vector2i]) -> Array:
 	room_instances.clear()
 	for c in cells:
@@ -97,7 +102,6 @@ func assign_scenes(cells: Array[Vector2i]) -> Array:
 	var start := Vector2i.ZERO
 	var assignment: Array = []
 
-	# Pokój startowy: preferowany starting_room_scene, jeśli pasuje; inaczej dowolny pasujący.
 	var start_pool: Array[PackedScene] = []
 	if starting_room_scene != null:
 		start_pool.append(starting_room_scene)
@@ -108,7 +112,6 @@ func assign_scenes(cells: Array[Vector2i]) -> Array:
 	var start_scene: PackedScene = starting_room_scene if start_options.has(starting_room_scene) else start_options.pick_random()
 	assignment.append({"pos": start, "scene": start_scene, "label": "StartRoom"})
 
-	# Pokój bossa: liść (jedno wejście) najdalej od startu, pasujący do wariantów bossa.
 	var boss_pool: Array[PackedScene] = []
 	boss_pool.append_array(boss_room_scenes)
 
@@ -129,7 +132,6 @@ func assign_scenes(cells: Array[Vector2i]) -> Array:
 	var boss_scene: PackedScene = get_matching_scenes(boss_pool, boss_pos).pick_random()
 	assignment.append({"pos": boss_pos, "scene": boss_scene, "label": "BossRoom"})
 
-	# Pozostałe pokoje: tylko z room_scenes, pasujące do sąsiadów.
 	for c in cells:
 		if c == start or c == boss_pos:
 			continue
@@ -155,10 +157,12 @@ func spawn_dungeon(assignment: Array) -> void:
 		min_grid.y = min(min_grid.y, pos.y)
 		max_grid.x = max(max_grid.x, pos.x)
 		max_grid.y = max(max_grid.y, pos.y)
-		
+
 		var room = entry["scene"].instantiate()
 		room.position = Vector2(pos.x * room_size.x, pos.y * room_size.y)
 		room.name = entry["label"] + "_" + str(pos.x) + "_" + str(pos.y)
+		if current_theme:
+			_apply_theme_to_room(room, current_theme)
 		nav_region.add_child(room)
 	await get_tree().physics_frame
 	if nav_region:
@@ -173,6 +177,22 @@ func spawn_dungeon(assignment: Array) -> void:
 	await get_tree().create_timer(0.4).timeout
 	game_ready = true
 
+func _apply_theme_to_room(room: Node, theme: FloorTheme) -> void:
+	var bg := room.find_child("Background", true, false) as Polygon2D
+	if bg and theme.background_texture:
+		bg.texture = theme.background_texture
+		bg.color = Color.WHITE
+		bg.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+
+	var fl := room.find_child("Floor", true, false) as Polygon2D
+	if fl and theme.floor_texture:
+		fl.texture = theme.floor_texture
+		fl.color = Color.WHITE
+		fl.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+
+	if room.has_method("apply_floor_theme"):
+		room.apply_floor_theme(theme)
+
 func _bake_dungeon_navigation(min_grid: Vector2i, max_grid: Vector2i) -> void:
 	var nav_poly := nav_region.navigation_polygon
 	if not nav_poly:
@@ -180,7 +200,7 @@ func _bake_dungeon_navigation(min_grid: Vector2i, max_grid: Vector2i) -> void:
 		nav_region.navigation_polygon = nav_poly
 
 	nav_poly.clear_outlines()
-	
+
 	var top_left := Vector2(min_grid.x * room_size.x, min_grid.y * room_size.y)
 	var bottom_right := Vector2((max_grid.x + 1) * room_size.x, (max_grid.y + 1) * room_size.y)
 
@@ -202,14 +222,14 @@ func generate_dungeon() -> void:
 			spawn_dungeon(assignment)
 			return
 	push_error("Nie udało się wygenerować układu bez drzwi prowadzących w ścianę lub poza mapę.")
-	
+
 func advance_to_next_floor() -> void:
 	if current_floor >= max_floors:
 		_on_dungeon_completed()
 		return
 	current_floor += 1
+	current_theme = get_current_theme()
 	floor_changed.emit(current_floor)
-	print("[GEN] Przechodzę na piętro: ", current_floor)
 	_clear_current_floor()
 	await get_tree().process_frame
 	generate_dungeon()
@@ -223,5 +243,6 @@ func _clear_current_floor() -> void:
 	if enemies_container:
 		for child in enemies_container.get_children():
 			child.queue_free()
+
 func _on_dungeon_completed() -> void:
 	return

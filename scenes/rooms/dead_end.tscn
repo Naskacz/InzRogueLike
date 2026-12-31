@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://dal6nco3mk14l"]
 
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_door"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_door"]
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_euq1g"]
-[ext_resource type="PackedScene" uid="uid://bb6n8dngs8iuh" path="res://scenes/entities/mobs/CrystalReflectorGoblin.tscn" id="2_873m0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d31e2"]
 size = Vector2(1, 100)
@@ -13,7 +12,6 @@ size = Vector2(503, 220)
 [node name="DeadEnd" type="Node2D" unique_id=1855088590]
 scale = Vector2(2, 2)
 script = ExtResource("1_euq1g")
-enemy_scenes = Array[PackedScene]([ExtResource("2_873m0")])
 
 [node name="Background" type="Polygon2D" parent="." unique_id=1267267131]
 color = Color(0.07, 0.05, 0.04, 1)

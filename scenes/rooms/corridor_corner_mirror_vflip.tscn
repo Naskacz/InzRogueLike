@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cjn0dkvigi1hk"]
 
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_pffjh"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_pffjh"]
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_qoinl"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_c0bia"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_8x8av"]
@@ -13,7 +13,7 @@ size = Vector2(100, 1)
 size = Vector2(1, 100)
 
 [sub_resource type="RectangleShape2D" id="RoomShape"]
-size = Vector2(370, 230)
+size = Vector2(329.5, 191)
 
 [node name="CorridorCorner" type="Node2D" unique_id=1542128369]
 scale = Vector2(2, 2)
@@ -62,7 +62,7 @@ collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=336276663]
-position = Vector2(185, 245)
+position = Vector2(205.25, 225.5)
 shape = SubResource("RoomShape")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1557385828]

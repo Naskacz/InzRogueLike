@@ -125,7 +125,7 @@ func _show_next_level_up_screen() -> void:
 	if is_instance_valid(_player_stats) and _player_stats.base_data:
 		excluded = _player_stats.base_data.excluded_upgrades
 		
-	_current_choices = UpgradePool.roll_three_upgrades(excluded)
+	_current_choices = UpgradePool.roll_three_upgrades(excluded, _player_stats)
 	
 	for i in range(card_buttons.size()):
 		var btn: Button = card_buttons[i]

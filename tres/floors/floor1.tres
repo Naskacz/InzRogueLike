@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FloorTheme" format=3 uid="uid://bgdc7aj0x3jfe"]
+
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_8fk5s"]
+[ext_resource type="Script" uid="uid://bunke6m5oxgw2" path="res://scripts/floor_theme.gd" id="1_cfavu"]
+[ext_resource type="Texture2D" uid="uid://0srlfvwskpg" path="res://assets/inprogress/floor_textures_16x16/floor_1_bg.png" id="1_mhaf6"]
+[ext_resource type="PackedScene" uid="uid://de2v1hcya1r5" path="res://scenes/entities/mobs/ArcherGoblin.tscn" id="2_gdli3"]
+[ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_mhaf6"]
+[ext_resource type="PackedScene" uid="uid://jndg6uruqbgh" path="res://scenes/entities/mobs/ChargerGoblin.tscn" id="4_s7s8a"]
+[ext_resource type="Texture2D" uid="uid://bupj31vhsyvbv" path="res://assets/inprogress/floor_textures_16x16/floor_1_floor.png" id="6_s7s8a"]
+
+[resource]
+script = ExtResource("1_cfavu")
+background_texture = ExtResource("1_mhaf6")
+floor_texture = ExtResource("6_s7s8a")
+enemy_scenes = Array[PackedScene]([ExtResource("1_8fk5s"), ExtResource("2_gdli3"), ExtResource("3_mhaf6"), ExtResource("4_s7s8a")])
+metadata/_custom_type_script = "uid://bunke6m5oxgw2"

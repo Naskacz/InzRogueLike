@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cjcht24b5rtf4"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_5etn5"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_s8kau"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_s8kau"]
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="2_v4kj8"]
 [ext_resource type="PackedScene" uid="uid://de8p1jtrkidhk" path="res://scenes/entities/mobs/WizardGoblin.tscn" id="3_pok2w"]
 [ext_resource type="PackedScene" uid="uid://dk5w2wp8ownam" path="res://scenes/entities/mobs/KingGoblin.tscn" id="4_cupib"]

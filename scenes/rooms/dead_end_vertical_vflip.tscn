@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ky46p8lc2la2"]
 
 [ext_resource type="Script" uid="uid://b4xwbqakmsqlm" path="res://scenes/rooms/spawn_enemies.gd" id="1_e5n66"]
-[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/Door.gd" id="1_xg27s"]
+[ext_resource type="Script" uid="uid://j8g43ts2i086" path="res://scripts/door.gd" id="1_xg27s"]
 [ext_resource type="PackedScene" uid="uid://buqfvv778777g" path="res://scenes/entities/mobs/SniperGoblin.tscn" id="2_an4q1"]
 
 [sub_resource type="RectangleShape2D" id="DoorShape_Top"]
