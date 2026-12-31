@@ -13,7 +13,7 @@ size = Vector2(100, 1)
 size = Vector2(1, 100)
 
 [sub_resource type="RectangleShape2D" id="RoomShape"]
-size = Vector2(640, 360)
+size = Vector2(563, 295)
 
 [node name="CrossRoom" type="Node2D" unique_id=1112263247]
 scale = Vector2(2, 2)
@@ -78,12 +78,11 @@ z_index = 1
 shape = SubResource("RectangleShape2D_a1kxe")
 
 [node name="RoomArea" type="Area2D" parent="." unique_id=1033576687]
-visible = false
 collision_layer = 0
 monitorable = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="RoomArea" unique_id=1720066392]
-position = Vector2(320, 180)
+position = Vector2(316.5, 180.5)
 shape = SubResource("RoomShape")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=5957487]
