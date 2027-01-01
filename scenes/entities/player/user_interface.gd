@@ -37,8 +37,9 @@ extends CanvasLayer
 
 @onready var death_counter_label: Label = %DeathCounter
 @onready var dungeon_level_label: Label = %DungeonLevel
-
 @onready var saved_stats_label: RichTextLabel = %SavedStats
+@onready var dungeon_completed: ColorRect = %DungeonCompleted
+
 
 const STAT_DISPLAY: Array[Dictionary] = [
 	{ "stat": "strength", "title": "Strength", "is_float": false },
@@ -75,7 +76,9 @@ func _ready() -> void:
 	%PauseQuitButton.pressed.connect(_on_quit_pressed)
 	%PauseMainMenuButton.pressed.connect(_on_main_menu_pressed)
 	%MainMenuButton.pressed.connect(_on_main_menu_pressed)
-	
+	%CompletedRestartButton.pressed.connect(_on_restart_pressed)
+	%CompletedMainMenuButton.pressed.connect(_on_main_menu_pressed)
+	%CompletedQuitButton.pressed.connect(_on_quit_pressed)
 	
 	for i in range(card_buttons.size()):
 		card_buttons[i].pressed.connect(_on_card_pressed.bind(i))
@@ -90,7 +93,6 @@ func _ready() -> void:
 			generator.floor_changed.connect(_on_floor_changed)
 		if "current_floor" in generator:
 			_on_floor_changed(generator.current_floor)
-			
 func _on_floor_changed(new_floor: int) -> void:
 	dungeon_level_label.text = "Floor: %d" % new_floor
 func _reset_ui_state() -> void:
@@ -302,3 +304,20 @@ func _update_all_stats() -> void:
 	crit_chance.text = "crit chance: %.2f" % _player_stats.get_total_crit_chance()
 	physical_crit_multiplier.text = "physical crit multiplier: %.2f" % _player_stats.get_total_physical_crit_multiplier()
 	magic_crit_multiplier.text = "magic crit multiplier: %.2f" % _player_stats.get_total_magic_crit_multiplier()
+
+func show_dungeon_completed(text: String = "Dungeon finished!") -> void:
+	var profession = null
+	match _player_stats.base_data.profession:
+		1: profession = "warrior"
+		2: profession = "mage"
+		3: profession = "hunter"
+	if profession:
+		MetaProgression.reset_class_stats(profession)
+	full_stats_panel.visible = false
+	pause_menu.visible = false
+	death_screen.visible = false
+	level_up_screen.visible = false
+	dungeon_completed.visible = true
+	get_tree().paused = true
+	
+	

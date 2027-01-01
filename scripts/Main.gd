@@ -4,12 +4,12 @@ extends Node2D
 @export var boss_room_scenes: Array[PackedScene]
 @export var room_scenes: Array[PackedScene]
 @export var player_scene: PackedScene
-@export var number_of_rooms: int = 15
+@export var number_of_rooms: int = 5
 @export var room_size: Vector2 = Vector2(640, 360) * 2
 @export var max_layout_attempts: int = 200
-@export var max_floors: int = 3
+@export var max_floors: int = 1
 @export var floor_themes: Array[FloorTheme] = []
-
+@onready var user_interface: CanvasLayer = $UserInterface
 @onready var nav_region: NavigationRegion2D = $NavigationRegion2D
 const DIRS = [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]
 const DOOR_NAMES = {
@@ -25,6 +25,7 @@ var room_instances: Dictionary = {}
 var current_floor: int = 1
 var current_theme: FloorTheme = null
 var player: Node2D = null
+
 
 signal floor_changed(new_floor: int)
 
@@ -245,4 +246,5 @@ func _clear_current_floor() -> void:
 			child.queue_free()
 
 func _on_dungeon_completed() -> void:
+	user_interface.show_dungeon_completed()
 	return
