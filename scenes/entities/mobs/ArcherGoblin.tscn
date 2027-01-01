@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://c7spbi5f1o82h" path="res://scripts/ranged_enemy.gd" id="2_fe1lc"]
 [ext_resource type="Texture2D" uid="uid://ckmsjgs7mvyh3" path="res://assets/archer_goblin.png" id="2_uqhef"]
 [ext_resource type="PackedScene" uid="uid://bl7wprvbvyd1b" path="res://scenes/entities/mobs/attacks/ArcherArrow.tscn" id="3_xudbw"]
+[ext_resource type="Resource" uid="uid://nd0myvhgo7v" path="res://tres/mobs/archer_goblin.tres" id="4_5qno0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fe1lc"]
 atlas = ExtResource("2_uqhef")
@@ -170,6 +171,9 @@ hit_slow_multiplier = 0.7
 xp_reward = 100.0
 enable_contact_damage = false
 attack_scene = ExtResource("3_xudbw")
+
+[node name="StatsManager" parent="." index="0" unique_id=1973981573]
+base_data = ExtResource("4_5qno0")
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
 sprite_frames = SubResource("SpriteFrames_kekd7")

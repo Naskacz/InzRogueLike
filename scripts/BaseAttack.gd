@@ -15,8 +15,8 @@ func _ready() -> void:
 		rotation = direction.angle()
 	if has_node("AnimatedSprite2D"):
 		var sprite = $AnimatedSprite2D
+		sprite.animation_finished.connect(queue_free)
 		sprite.play("default")
-		#sprite.animation_finished.connect(queue_free)
 	elif speed <= 0.0:
 		get_tree().create_timer(0.2).timeout.connect(queue_free)
 

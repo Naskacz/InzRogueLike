@@ -38,6 +38,27 @@ extends CanvasLayer
 @onready var death_counter_label: Label = %DeathCounter
 @onready var dungeon_level_label: Label = %DungeonLevel
 
+@onready var saved_stats_label: RichTextLabel = %SavedStats
+
+const STAT_DISPLAY: Array[Dictionary] = [
+	{ "stat": "strength", "title": "Strength", "is_float": false },
+	{ "stat": "intellect", "title": "Intellect", "is_float": false },
+	{ "stat": "agility", "title": "Agility", "is_float": false },
+	{ "stat": "max_health", "title": "Max Health", "is_float": false },
+	{ "stat": "armor", "title": "Armor", "is_float": false },
+	{ "stat": "resistance", "title": "Resistance", "is_float": false },
+	{ "stat": "attack_damage", "title": "Attack Damage", "is_float": false },
+	{ "stat": "magic_damage", "title": "Magic Damage", "is_float": false },
+	{ "stat": "attack_speed", "title": "Attack Speed", "is_float": true },
+	{ "stat": "movement_speed", "title": "Movement Speed", "is_float": false },
+	{ "stat": "crit_chance", "title": "Crit Chance", "is_float": true },
+	{ "stat": "physical_crit_multiplier", "title": "Physical Crit Multiplier", "is_float": true },
+	{ "stat": "magic_crit_multiplier", "title": "Magic Crit Multiplier", "is_float": true },
+	{ "stat": "armor_penetration", "title": "Armor Penetration", "is_float": false },
+	{ "stat": "resistance_penetration", "title": "Resistance Penetration", "is_float": false },
+	{ "stat": "xp_multiplier", "title": "XP Multiplier", "is_float": true },
+]
+
 var _player_stats: Node = null
 var _player_health: Node = null
 var _is_dead: bool = false
@@ -189,14 +210,45 @@ func _toggle_pause() -> void:
 		
 func _on_player_died() -> void:
 	_is_dead = true
+	var old_bonuses: Dictionary = _player_stats.meta_bonuses.duplicate() if _player_stats != null else {}
 	MetaProgression.register_death()
 	_update_death_counter(MetaProgression.get_deaths())
+	var new_bonuses: Dictionary = MetaProgression.get_bonuses_for()
+	_update_saved_stats_label(old_bonuses, new_bonuses)
 	full_stats_panel.visible = false
 	pause_menu.visible = false
 	death_screen.visible = true
 	level_up_screen.visible = false
 	get_tree().paused = true
-	
+
+func _update_saved_stats_label(old_bonuses: Dictionary, new_bonuses: Dictionary) -> void:
+	saved_stats_label.bbcode_enabled = true
+	var lines: PackedStringArray = []
+
+	for entry in STAT_DISPLAY:
+		var stat_name: String = entry["stat"]
+		var is_float: bool = entry["is_float"]
+		var old_val: float = float(old_bonuses.get(stat_name, 0.0))
+		var new_val: float = float(new_bonuses.get(stat_name, 0.0))
+		var added_val: float = maxf(0.0, snappedf(new_val - old_val, 0.001))
+
+		var old_text := _format_bonus_value(old_val, is_float)
+		if added_val > 0.0:
+			var added_text := _format_bonus_value(added_val, is_float)
+			lines.append("%s: %s [color=#7CFC00] + %s[/color]" % [entry["title"], old_text, added_text])
+		else:
+			lines.append("%s: %s + 0" % [entry["title"], old_text])
+
+	saved_stats_label.text = "\n".join(lines)
+
+func _format_bonus_value(value: float, is_float: bool) -> String:
+	var rounded := snappedf(value, 0.001)
+	if is_zero_approx(rounded):
+		return "0"
+	if not is_float and is_equal_approx(rounded, round(rounded)):
+		return str(roundi(rounded))
+	return str(rounded)
+
 func _update_death_counter(value: int) -> void:
 	death_counter_label.text = "deaths: " + str(value)
 	

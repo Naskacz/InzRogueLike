@@ -10,6 +10,6 @@ intellect = 0
 agility = 0
 movement_speed = 200
 max_health = 50
-magic_damage = 12
+magic_damage = 15
 attack_speed = 0.8
 metadata/_custom_type_script = "uid://fvc0jablaok3"

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://tm0ae5l8k8fb"]
 
 [ext_resource type="PackedScene" uid="uid://chrant3ceucj1" path="res://scenes/entities/mobs/GolemGoblin.tscn" id="1_kvvhp"]
+[ext_resource type="Resource" uid="uid://cbo74lx1aoeae" path="res://tres/mobs/aoe_cultist_goblin.tres" id="2_3ij88"]
 [ext_resource type="Texture2D" uid="uid://m28s6qxibehw" path="res://assets/aoe_cultist_goblin.png" id="2_cy0k2"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3ij88"]
@@ -172,6 +173,9 @@ aoe_color = Color(0.7019608, 0.2509804, 1, 1)
 can_be_interrupted = true
 damage_category = 1
 enable_contact_damage = false
+
+[node name="StatsManager" parent="." index="0" unique_id=1973981573]
+base_data = ExtResource("2_3ij88")
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
 sprite_frames = SubResource("SpriteFrames_kvvhp")

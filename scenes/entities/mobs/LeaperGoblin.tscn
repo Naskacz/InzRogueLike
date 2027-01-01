@@ -1,0 +1,174 @@
+[gd_scene format=3 uid="uid://cvhkan4ku6dti"]
+
+[ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_acq4f"]
+[ext_resource type="Script" uid="uid://dhv143svwv0y" path="res://scripts/shadow_leaper_enemy.gd" id="2_jo0c0"]
+[ext_resource type="Texture2D" uid="uid://c41kgx6gopbh3" path="res://assets/leaper_goblin.png" id="3_enjb4"]
+[ext_resource type="Resource" uid="uid://cmckwi4a2mp48" path="res://tres/mobs/leaper_goblin.tres" id="3_jo0c0"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2alk6"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j022d"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpapr"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_360ys"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epsds"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ijenh"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8cw5"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(16, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k2pro"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(32, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0pnp4"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(48, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hx4j"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k80tu"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(16, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p1d3k"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(32, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt4e2"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5lrko"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhk3m"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2eshk"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(32, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pqcux"]
+atlas = ExtResource("3_enjb4")
+region = Rect2(48, 16, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_533eb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2alk6")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j022d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpapr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_360ys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epsds")
+}],
+"loop": 1,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ijenh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8cw5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k2pro")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0pnp4")
+}],
+"loop": 1,
+"name": &"walk_left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hx4j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k80tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p1d3k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nt4e2")
+}],
+"loop": 1,
+"name": &"walk_right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5lrko")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fhk3m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2eshk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pqcux")
+}],
+"loop": 1,
+"name": &"walk_up",
+"speed": 5.0
+}]
+
+[node name="LeaperGoblin" unique_id=1083758721 instance=ExtResource("1_acq4f")]
+script = ExtResource("2_jo0c0")
+leap_min_range = 115.0
+leap_max_range = 340.0
+telegraph_duration = 0.55
+leap_duration = 0.34
+leap_arc_height = 55.0
+landing_radius = 68.0
+recovery_duration = 0.65
+leap_damage_multiplier = 1.25
+interrupt_melee_range = 110.0
+wall_collision_mask = 1
+xp_reward = 100.0
+enable_contact_damage = false
+
+[node name="StatsManager" parent="." index="0" unique_id=1973981573]
+base_data = ExtResource("3_jo0c0")
+
+[node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
+sprite_frames = SubResource("SpriteFrames_533eb")

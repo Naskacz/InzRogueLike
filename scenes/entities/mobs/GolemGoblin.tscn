@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://r7bwl4xlp7vi" path="res://scenes/entities/mobs/BasicGoblin.tscn" id="1_gwjc2"]
 [ext_resource type="Script" uid="uid://boe7ed8tsbjsu" path="res://scripts/aoe_caster_enemy.gd" id="2_306rx"]
+[ext_resource type="Resource" uid="uid://b4oc5s43klgbc" path="res://tres/mobs/golem_goblin.tres" id="3_45hki"]
 [ext_resource type="Texture2D" uid="uid://dl0cnu6sc73bp" path="res://assets/golem_goblin.png" id="3_306rx"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_45hki"]
@@ -162,6 +163,9 @@ aoe_color = Color(0.67290825, 0.5069974, 0.42674586, 1)
 puddle_scene = null
 can_be_interrupted = false
 xp_reward = 150.0
+
+[node name="StatsManager" parent="." index="0" unique_id=1973981573]
+base_data = ExtResource("3_45hki")
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1196263831]
 sprite_frames = SubResource("SpriteFrames_t0qyl")

@@ -123,6 +123,7 @@ position = Vector2(315, 170)
 shape = SubResource("RoomShape")
 
 [node name="BossDoor" type="StaticBody2D" parent="." unique_id=155042757]
+z_index = 1
 position = Vector2(643.5, 180)
 rotation = -1.5707964
 script = ExtResource("7_ig3tn")

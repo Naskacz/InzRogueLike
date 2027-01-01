@@ -106,6 +106,7 @@ position = Vector2(320, 170)
 shape = SubResource("RoomShape")
 
 [node name="BossDoor" type="StaticBody2D" parent="." unique_id=751424154]
+z_index = 1
 position = Vector2(320, 364)
 script = ExtResource("5_gfdek")
 
